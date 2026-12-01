@@ -1,0 +1,60 @@
+{% extends "base.html"%}
+{% block title%}Home | Sequential Circuit{% endblock %}
+{% block hero_section %}
+<section class="hero_section hero_section_box_shadow">
+	<h1 class="hero_title">Sequential Logic Circuit</h1>
+	<h2 class="hero_subtitle">Asynchronous Counter and Synchronous Counter</h2>
+</section>
+{% endblock %}
+{% block main_content %}
+<section class="content">
+	<div>
+		<p>A <i>counter</i> is a digital electronic device that counts the number of times an event occurs using a clock signal. With each clock pulse, the count changes, such as in an up counter where the count increases by one. Counters are built using <i>flip-flops</i> and can follow fixed or custom sequences like 0, 1, 3, 2. They can also act as <i>frequency dividers</i> by reducing the input <i>clock frequency</i>.</p>
+	</div>
+
+	<div class="two-column-grid-layout">
+		<div class="column-item column-item-1">
+			<img src="{{ url_for('static', filename='images/timer.jpg')}}" alt="timer image" class="image-content">
+			<p class="column-body-text">They are widely used in digital systems for tasks like frequency division, event counting, and time measurement.</p>
+		</div>
+		<div class="column-item column-item-2">
+			<img src="{{ url_for('static', filename='images/accuracy.jpg')}}" alt="accuracy image" class="image-content">
+			<p class="column-body-text">Their design and operation play a crucial role in determining the accuracy and efficiency of digital circuits.</p>
+		</div>
+	</div>
+
+	<div class="classifications-wrapper">
+		<h2 class="heading">Sequential Circuits Counter Classifications:</h2>
+		<div class="classification-card-wrapper">
+			<div class="classification-card">
+				<h3 class="class-card-title">Asynchronous Counter</h3>
+				<p class="class-card-body-text">State chagnes occur independently in response to internal input changes</p>
+			</div>
+			<div class="classification-card">
+				<h3 class="class-card-title">Synchronous Counter</h3>
+				<p class="class-card-body-text">All state changes are synchronized by a common, external clock signal</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="three-card-layout-wrapper">
+		<h1>Practical Uses of Counters:</h1>
+	
+		<div class="three-card-layout">
+			<div class="card-item">
+				<span class="card-image"><img src="{{ url_for('static', filename='images/time.png')}}" alt=""></span>
+				<p class="card-body-text"><span>Timers and clocks:</span> Count clock pulses to measure intervals or divide frequency.</p>
+			</div>
+			<div class="card-item">
+				<span class="card-image"><img src="{{ url_for('static', filename='images/chip.png')}}" alt=""></span>
+				<p class="card-body-text"><span>Processors and memory:</span> Track instruction addresses in a program counter or step through memory addresses.</p>
+			</div>
+			<div class="card-item">
+				<span class="card-image"><img src="{{ url_for('static', filename='images/heartbeat.png')}}" alt=""></span>
+				<p class="card-body-text"><span>Event and pulse counting:</span> Tally external pulses in industrial sensors, counters, or measurement tools.</p>
+			</div>
+		</div>
+	</div>
+
+</section>
+{% endblock %}

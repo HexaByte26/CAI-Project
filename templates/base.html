@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css')}}">
+	<!-- <link rel="stylesheet" href="static/css/bass.css"> -->
+	<title>{% block title %}Default{% endblock %}</title>
+</head>
+<body>
+	<header>
+		<!-- <section class="header_section">
+			<img src="{{ url_for('static', filename='/images')}}" alt="header_image">
+		</section> -->
+		<nav class="navigation_bar navigation_bar_embedded">
+			<ul class="navigation_bar_list">
+				<li class="navigation_bar_list_item"><a href="/home">Home</a></li>
+				<li class="navigation_bar_list_item"><button type="button" id="dropdown_button">Topics</button></li>
+				<div class="dropdown_content">
+					<ul>
+						<li class="dropdown_content_item"><a href="/sub-topic-1">Asynchronous Counter</a></li>
+						<li class="dropdown_content_item"><a href="/sub-topic-2">Synchronous Counter</a></li>
+					</ul>
+				</div>
+				<!-- <li class="navigation_bar_list_item"><a href="/quiz"></a></li> -->
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		{% block hero_section %}
+		{% endblock %}
+
+		{% block main_content %}
+		{% endblock %}
+	</main>
+
+	<footer>
+		<a href="https://www.geeksforgeeks.org/digital-logic/counters-in-digital-logic/" target="_blank" rel="noopener noreferrer">Counters in Digital Logic</a>
+		<a href="https://www.geeksforgeeks.org/digital-logic/differences-between-synchronous-and-asynchronous-counter/" target="_blank" rel="noopener noreferrer">Differences Between Asynchronous and Synchronous Counters</a>
+		<p>Images</p>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/counters-in-digital-logic.png" target="_blank" rel="noopener noreferrer">Asynchronous Counter Ciruit Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/counters-in-digital-logic.png" target="_blank" rel="noopener noreferrer">Asynchronous Counter Timing Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/20260114152300612851/Synchronous-counter-circuit.png" target="_blank" rel="noopener noreferrer">Synchronous Counter Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/20260114152402326670/Timing-diagram-synchronous-counter.png" target="_blank" rel="noopener noreferrer">Synchronous Counter Timing Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/20260114152846486537/decade-counter-circuit-diagram.png" target="_blank" rel="noopener noreferrer">Decade Counter Circuit Diagram</a>
+		<a href="https://www.flaticon.com/free-icons/chip" title="chip icons">Chip icons created by Magnific - Flaticon</a>
+		<a href="https://www.flaticon.com/free-icons/timer" title="timer icons">Timer icons created by Muhammad Ali - Flaticon</a>
+		<a href="https://www.flaticon.com/free-icons/pulse" title="pulse icons">Pulse icons created by meaicon - Flaticon</a>
+	</footer>
+</body>
+</html>

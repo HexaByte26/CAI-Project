@@ -1,0 +1,67 @@
+{% extends 'base.html'%}
+{% block title%}Asynchronous Counter | Sequential Circuit {% endblock%}
+{% block hero_section %}
+<section class="hero_section">
+	<h1 class="hero_title">Asynchronous Counter</h1>
+</section>
+{% endblock %}
+{% block main_content %}
+<section class="content">
+	<p>An Asynchronous Counter, or Ripple Counter, is a counter where there is no common (universal) clock for all flip-flops, only the first flip-flop is driven by the main clock, and each subsequent flip-flop is triggered by the output of the previous one, causing the count to ripple through the circuit.</p>
+
+	<ul>
+		<li>Flip-flops change state one after another, causing a ripple effect.</li>
+		<li>Only the first flip-flop gets the external clock; others rely on preceding outputs.</li>
+	</ul>
+
+	<div class="image_content">
+		<img src="{{ url_for('static', filename='')}}" alt="asynchronous-counter-circuit-diagram">
+		<img src="{{ url_for('static', filename='')}}" alt="asynchronous-counter-timing-diagram">
+	</div>
+
+	<p>From the timing diagram, Q0 changes immediately at the rising edge of the clock, Q1 changes at the rising edge of Q0, and the same pattern continues for Q2 and Q3. This step-by-step change creates a ripple effect through the flip-flops, which is why it is called a ripple counter or serial counter. A ripple counter is a cascade of flip-flops where the output of one flip-flop acts as the clock input for the next.</p>
+
+</section>
+
+<section class="content advantages_section">
+	
+	<h1 class="section_title">Advantages of Asynchronous Counters:</h1>
+
+	<ul>
+		<li>Simple Design: Each flip-flop triggers the next, no common clock needed.</li>
+		<li>Lower Power Consumption: Flip-flops change one at a time, saving power.</li>
+		<li>Cost-Effective: Fewer components make it cheaper to build.</li>
+		<li>Good for Low-Speed Use: Suitable for basic timers and event counters.</li>
+		<li>Flexible: Works well when precise synchronization isn’t required.</li>
+	</ul>
+
+</section>
+
+<section class="content disadvantages_section">
+
+	<h1 class="section_title">Disadvantages of Asynchronous Counters:</h1>
+
+	<ul>
+		<li>Slower Operation: Sequential triggering causes delays.</li>
+		<li>Timing Issues: Ripple effect can lead to errors at high speeds.</li>
+		<li>Less Accurate: Propagation delays reduce precision.</li>
+		<li>Limited Speed: Not suitable for fast applications.</li>
+		<li>Reduced Reliability: More prone to glitches as flip-flops increase.</li>
+	</ul>
+
+</section>
+
+<section class="content">
+	<h1 class="section_title">Decade Counter</h1>
+
+	<p>Counts ten states and then resets to its initial state. The most common decade counter counts from 0 to 9, but it can also be designed to count any ten states within 0 to 15 in a 4-bit counter before resetting.</p>
+
+	<h2 class="section_subtitle">Truth table for simple decade counter:</h2>
+	<div class="horizontal-direction">
+		<img src="" alt="decade_counter_truth_table">
+		<img src="" alt="decade_counter_circuit_diagram">
+	</div>
+
+	<p>From the circuit diagram, a NAND gate is connected to Q3 and Q1 and its output is fed to the clear input because the binary representation of 10 is 1010. When Q3 and Q1 both become 1, the NAND gate output goes low, activating the clear input, so the counter resets at 10 and starts counting again from 0.</p>
+</section>
+{% endblock%}

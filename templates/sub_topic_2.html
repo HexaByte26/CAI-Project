@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title%}Synchronous Counter | Sequential Circuit{% endblock%}
+{% block hero_section %}
+<section class="hero_section">
+	<h1 class="hero_title">Synchronous Counter</h1>
+</section>
+{% endblock %}
+{% block main_content %}
+<section class="content">
+	<p>Unlike an asynchronous counter, a Synchronous Counter is a counter where it uses a single global clock that drives all flip-flops simultaneously, so all outputs change in parallel. Its main advantage is that it can operate at higher frequencies because it does not suffer from cumulative delay, as the same clock is applied to every flip-flop. Hence, it is also called a parallel counter.</p>
+
+	<ul>
+		<li>A universal clock controls all flip-flops at once.</li>
+		<li>All flip-flops change state together for precise timing.</li>
+	</ul>
+
+	<div class="image_content">
+		<img src="" alt="synchronous counter circuit diagram">
+		<img src="" alt="synchronous counter timing diagram">
+	</div>
+
+	<p>From the timing diagram, Q0 changes immediately at the rising edge of the clock, Q1 changes at the rising edge of Q0, and the same pattern continues for Q2 and Q3. This step-by-step change creates a ripple effect through the flip-flops, which is why it is called a ripple counter or serial counter. A ripple counter is a cascade of flip-flops where the output of one flip-flop acts as the clock input for the next.</p>
+
+</section>
+
+<section class="content advantages_section">
+	<h1 class="section_title">Advantages of Synchronous Counters:</h1>
+
+	<ul>
+		<li>Faster Operation: All flip-flops trigger simultaneously for quicker response.</li>
+		<li>Precise Timing: Synchronized operation reduces timing errors.</li>
+		<li>Low Propagation Delay: No ripple effect between flip-flops.</li>
+		<li>High Reliability: Stable and error-resistant performance.</li>
+		<li>Ideal for High-Speed Use: Suitable for fast timers and processors.</li>
+		<li>Simplified Control: Single clock source makes timing easier to manage.</li>
+	</ul>
+
+</section>
+
+<section class="content disadvantages_section">
+	<h1 class="section_title">Disadvantages of Synchronous Counters:</h1>
+
+	<ul>
+		<li>Complex Design: Requires additional control logic and synchronization circuits.</li>
+		<li>Higher Power Consumption: All flip-flops switching simultaneously increases power usage.</li>
+		<li>More Components Needed: Needs extra hardware like clock drivers and buffers.</li>
+	</ul>
+
+</section>
+{% endblock %}

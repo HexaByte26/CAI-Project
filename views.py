@@ -20,7 +20,7 @@ def sequential_circuit():
 
 @views.route('/sub-topic-<number>')
 def sub_topic(number):
-  if number > 2 or number < 1:
+  if int(number) > 2 or int(number) < 1:
     return
   
   return render_template(f'sub_topic_{number}.html')
