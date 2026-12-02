@@ -4,16 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Sequential Circuits</title>
-    <link rel="stylesheet" href="static/css/Main.css">
-    <link rel="stylesheet" href="static/css/front_page.css">
+    <link rel="stylesheet" href="/static/css/Main.css">
+    <link rel="stylesheet" href="/static/css/front_page.css">
     <script src="static/js/java.js" defer></script>
 </head>
 <body>
     <header class="smart-nav">
-        <nav>
-            <ul>
-                <li><a href="#">About us</a></li>
-                <li><a href="#">Email us</a></li>
+        <nav class="nav-bar">
+            <ul class="nav-left">
+                <li><a href="{{ url_for('views.index') }}">Home</a></li>
+
+                <li class="dropdown">
+                    <button class="dropdown-toggle" type="button"
+                            aria-haspopup="true" aria-expanded="false" aria-controls="topics-menu">
+                        Topics <span class="caret" aria-hidden="true"></span>
+                    </button>
+                    <ul class="dropdown-menu" id="topics-menu">
+                        <li><a href="#sequential-circuits">Sequential Circuits</a></li>
+                        <li><a href="#memory">The Secret Ingredient: Memory</a></li>
+                        <li><a href="#comparison">Combinational vs Sequential</a></li>
+                        <li><a href="#counters">Counters</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="#">Quizzes</a></li>
+            </ul>
+
+            <ul class="nav-right">
+                <li><a href="#">Account</a></li>
             </ul>
         </nav>
     </header>
@@ -70,6 +88,65 @@
                 <img src="digital-counter.jpg" alt="Digital Counter Circuit">
             </div>
         </section>
+        <section class="compare-section">
+            <div class="emphasis-header">
+                <h2 class="chrome-text">Combinational vs Sequential Circuits</h2>
+            </div>
+
+            <div class="table-wrap glass">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Features</th>
+                            <th scope="col">Combinational</th>
+                            <th scope="col">Sequential</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Output depends on</th>
+                            <td>Present inputs only</td>
+                            <td>Present inputs and stored state</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Memory</th>
+                            <td>None</td>
+                            <td>Yes (latches / flip-flops)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Feedback path</th>
+                            <td>No</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Clock</th>
+                            <td>Not needed</td>
+                            <td>Often used</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Examples</th>
+                            <td>Adder, multiplexer, decoder</td>
+                            <td>Counter, register, finite state machine</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="family-note">
+                <p>Sequential circuits come in two families, based on how and when the state changes:</p>
+                <ul class="family-list">
+                    <li><strong>Synchronous</strong> sequential circuits <span>(clock-driven)</span></li>
+                    <li><strong>Asynchronous</strong> sequential circuits <span>(no common clock)</span></li>
+                </ul>
+            </div>
+        </section>
+        <section class="title-section">
+            <h1 class="chrome-text">The Synchronous Sequential Circuits</h1>
+        </section>
+        <div class="emphasis-header">
+                <h2 class="chrome-text">The Secret Ingredient: Memory</h2>
+                <p>Unlike basic logic circuits, sequential circuits have something special. They don't just react; they remember. Here is how they decide what to do:</p>
+        </div>
     </main>
 </body>
 </html>
