@@ -1,0 +1,214 @@
+
+
+/* Hero adjustments specific to Asynchronous Counter */
+.hero_section .hero_subtitle {
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--lighter-green);
+}
+
+.pill-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+  
+.pill-item {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	width: 100%;
+	padding: 1.15rem 1.75rem;
+	background-color: var(--light-green);
+	border-radius: 1.15rem;
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 1.25rem;
+	box-sizing: border-box;
+	box-shadow: inset 0 -2px 0 0 var(--green-deep);
+}
+
+.pill-item::before {
+	content: "";
+	flex-shrink: 0;
+	width: 1.35rem;
+	height: 1.35rem;
+	border-radius: 50%;
+	background-color: var(--green-deep);
+}
+
+.content > div:nth-child(1) {
+	display: flex;
+	flex-direction: column;
+	row-gap: 50px;
+}
+
+.content > div:nth-child(2) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	row-gap: 50px;
+}
+
+.content > div:nth-child(2) > img {
+	border: 2px solid var(--green-deep);
+	border-radius: 20px;
+	overflow: hidden;
+	width: 60%;
+}
+
+.decade-counter-wrapper {
+	border: 2px solid var(--green-deep);
+	border-radius: 20px;
+	background-color: var(--light-green);
+	padding: 20px;
+}
+
+.decade-counter-content {
+	padding: 0 0 0 20px;
+}
+
+.decade-counter-image-wrapper {
+	display: grid;
+	grid-template: 100% / repeat(10, 1fr);
+	align-items: center;
+	height: fit-content;
+}
+
+.decade-counter-image-wrapper > img {
+	border-radius: 10px;
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+}
+
+.decade-counter-image-wrapper > img:nth-child(1) {
+	grid-column: 1 / 4;
+	height: 50%;
+}
+
+.decade-counter-image-wrapper > img:nth-child(2) {
+	grid-column: 4 / -1;
+}
+
+#decade-counter-footer {
+	margin: 0;
+	padding: 0 20px;
+}
+
+/* Diagram framing inside two-column-grid-layout */
+.column-item .image-content {
+	background-color: var(--lighter-green);
+	border: 2px solid var(--green-deep);
+	box-sizing: border-box;
+	object-fit: contain;
+	padding: 0.5rem;
+}
+
+/* Advantages vs. Disadvantages list formatting inside .classification-card */
+.classification-card-wrapper {
+	align-items: stretch;
+}
+
+.classification-card {
+	flex: 1;
+	background-color: var(--lighter-green);
+	border-color: var(--green-deep);
+	box-shadow: inset 0 -10px 0 0 var(--green-deep);
+}
+
+.class-card-title {
+	color: var(--on-green);
+	padding-bottom: 0.75rem;
+	border-bottom: 2px solid var(--light-green);
+}
+
+ul.class-card-body-text {
+	list-style: none;
+	margin: 0;
+	padding: 0 0 0.75rem 0;
+	display: flex;
+	flex-direction: column;
+	row-gap: 0.85rem;
+	color: var(--on-green);
+	font-size: 1.05rem;
+	line-height: 1.5;
+}
+
+ul.class-card-body-text li {
+	position: relative;
+	padding-left: 1.25rem;
+}
+
+ul.class-card-body-text li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.55em;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background-color: var(--green-deep);
+}
+
+ul.class-card-body-text li strong {
+	color: var(--on-green);
+}
+
+/* Decade Counter (Mod-10) three-card section */
+.three-card-layout-wrapper h1 {
+	color: var(--on-green);
+	font-size: 2em;
+	margin: 0 0 1.5rem 0;
+}
+
+.three-card-layout > .card-item {
+	align-items: flex-start;
+	background-color: var(--lighter-green);
+	border-color: var(--green-deep);
+	padding: 1.25rem;
+	box-shadow: inset 0 -6px 0 0 var(--green-deep);
+	transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.three-card-layout > .card-item:hover {
+	transform: translateY(-4px);
+	background-color: #e7f6e2;
+}
+
+.three-card-layout .card-image img {
+	width: 4.5rem;
+	height: 4.5rem;
+	object-fit: contain;
+	border-radius: 8px;
+	background-color: var(--light-green);
+	padding: 0.35rem;
+	box-sizing: border-box;
+}
+
+.card-item .card-body-text {
+	color: var(--on-green);
+	line-height: 1.5;
+}
+
+.card-item .card-body-text span {
+	display: block;
+	font-weight: 700;
+	color: var(--green-deep);
+	margin-bottom: 0.35rem;
+}
+
+/* Responsive adjustments */
+/* @media (max-width: 900px) {
+	.classification-card-wrapper {
+		flex-direction: column;
+		row-gap: 2rem;
+	}
+
+	.three-card-layout {
+		grid-template-columns: 1fr;
+		row-gap: 1.25rem;
+	}
+} */

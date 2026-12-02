@@ -23,7 +23,7 @@ def sub_topic(number):
   if int(number) > 2 or int(number) < 1:
     return
   
-  return render_template(f'sub_topic_{number}.html')
+  return render_template(f'sub_topic_{number}_gen.html')
 
 @views.route('/user-<tup_id>')
 def user(tup_id):

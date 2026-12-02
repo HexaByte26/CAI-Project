@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Asynchronous Counter | Sequential Circuit{% endblock %}
+{% block hero_section %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sub_topic_1_gen.css')}}">
+<section class="hero_section hero_section_box_shadow">
+	<h1 class="hero_title">Asynchronous Counter</h1>
+	<h2 class="hero_subtitle">Ripple Counter &amp; Serial Triggering</h2>
+</section>
+{% endblock %}
+{% block main_content %}
+<section class="content">
+	<div>
+		<p>An <i>Asynchronous Counter</i>, or <i>Ripple Counter</i>, is a counter where there is no common (universal) clock for all flip-flops. Only the first flip-flop is driven by the main clock, and each subsequent flip-flop is triggered by the output of the previous one, causing the count to ripple through the circuit.</p>
+		<ul class="pill-list">
+			<li class="pill-item">Flip-flops change state one after another, causing a ripple effect.</li>
+			<li class="pill-item">Only the first flip-flop gets the external clock; others rely on preceding outputs.</li>
+		</ul>
+	</div>
+
+
+	<div>
+		<img src="{{ url_for('static', filename='images/asynchronous-counter-diagram.png') }}" alt="asynchronous-counter-circuit-diagram" class="image-content">
+		<p>From the timing diagram, Q0 changes immediately at the rising edge of the clock, Q1 changes at the rising edge of Q0, and the same pattern continues for Q2 and Q3. This step-by-step change creates a ripple effect through the flip-flops, which is why it is called a ripple counter or serial counter. A ripple counter is a cascade of flip-flops where the output of one flip-flop acts as the clock input for the next.</p>
+	</div>
+
+	<div class="classifications-wrapper">
+		<h2 class="heading">Asynchronous Counter Trade-Offs:</h2>
+		<div class="classification-card-wrapper">
+			<div class="classification-card">
+				<h3 class="class-card-title">Advantages</h3>
+				<ul class="class-card-body-text">
+					<li><strong>Simple Design:</strong> Each flip-flop triggers the next, no common clock needed.</li>
+					<li><strong>Lower Power Consumption:</strong> Flip-flops change one at a time, saving power.</li>
+					<li><strong>Cost-Effective:</strong> Fewer components make it cheaper to build.</li>
+					<li><strong>Good for Low-Speed Use:</strong> Suitable for basic timers and event counters.</li>
+					<li><strong>Flexible:</strong> Works well when precise synchronization isn’t required.</li>
+				</ul>
+			</div>
+			<div class="classification-card">
+				<h3 class="class-card-title">Disadvantages</h3>
+				<ul class="class-card-body-text">
+					<li><strong>Slower Operation:</strong> Sequential triggering causes delays.</li>
+					<li><strong>Timing Issues:</strong> Ripple effect can lead to errors at high speeds.</li>
+					<li><strong>Less Accurate:</strong> Propagation delays reduce precision.</li>
+					<li><strong>Limited Speed:</strong> Not suitable for fast applications.</li>
+					<li><strong>Reduced Reliability:</strong> More prone to glitches as flip-flops increase.</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div class="decade-counter-wrapper">
+		<h1 id="decade-coutner-heading">Decade Counter</h1>
+		<div class="decade-counter-content">
+			<p id="decade-counter-body-text">Counts ten states and then resets to its initial state. The most common decade counter counts from 0 to 9, but it can also be designed to count any ten states within 0 to 15 in a 4-bit counter before resetting.</p>
+			<div class="decade-counter-image-wrapper">
+				<img src="{{ url_for('static', filename='images/decade-counter-truth-table.png')}}" alt="">
+				<img src="{{ url_for('static', filename='images/decade-counter-circuit-diagram.png')}}" alt="">
+			</div>
+		</div>
+		<p id="decade-counter-footer">From the circuit diagram, a NAND gate is connected to Q3 and Q1 and its output is fed to the clear input because the binary representation of 10 is 1010. When Q3 and Q1 both become 1, the NAND gate output goes low, activating the clear input, so the counter resets at 10 and starts counting again from 0.</p>
+	</div>
+
+	<!-- <div class="three-card-layout-wrapper">
+		<h1>Decade Counter (Mod-10):</h1>
+
+		<div class="three-card-layout">
+			<div class="card-item">
+				<span class="card-image"><img src="{{ url_for('static', filename='') }}" alt="decade_counter_overview"></span>
+				<p class="card-body-text"><span>Ten-State Cycle:</span> Counts ten states (commonly 0 to 9, or any ten states within 0 to 15 in a 4-bit counter) before resetting to its initial state.</p>
+			</div>
+			<div class="card-item">
+				<span class="card-image"><img src="{{ url_for('static', filename='') }}" alt="decade_counter_truth_table"></span>
+				<p class="card-body-text"><span>Truth Table Logic:</span> Tracks binary states across Q3, Q2, Q1, and Q0 until reaching binary 10 (1010).</p>
+			</div>
+			<div class="card-item">
+				<span class="card-image"><img src="{{ url_for('static', filename='') }}" alt="decade_counter_circuit_diagram"></span>
+				<p class="card-body-text"><span>NAND Reset Mechanism:</span> A NAND gate connected to Q3 and Q1 drives the clear input low at 1010, resetting the counter to 0.</p>
+			</div>
+		</div>
+	</div> -->
+</section>
+{% endblock %}
