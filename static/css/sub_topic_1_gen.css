@@ -1,6 +1,12 @@
 
 
 /* Hero adjustments specific to Asynchronous Counter */
+.hero_section{
+	background-color: var(--light-green);
+	background-image: radial-gradient(circle,rgba(0, 0, 0, 0.14) 0%, rgba(217, 247, 209, 0.29) 100%), url(../images/hero-section-bg-2.jpg);
+	background-size: cover;
+}
+
 .hero_section .hero_subtitle {
 	letter-spacing: 0.08em;
 	text-transform: uppercase;

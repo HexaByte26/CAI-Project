@@ -20,7 +20,7 @@ def login():
 @auth.route('/sign-up', methods=['GET', 'POST'])
 def sign_up():
 	if request.method == 'GET':
-		return render_template('/signup.html')
+		return render_template('/sign-up.html')
 	
 	tupc_id = request.form.get('tupc_id')
 	gsfe_email = request.form.get('gsfe_email')
@@ -69,4 +69,4 @@ def sign_up():
 	dbms.connect()
 	dbms.save_profile((tupc_id, gsfe_email, fname, lname, password))
 
-	return redirect(url_for('login'))
+	return redirect(url_for('/login'))

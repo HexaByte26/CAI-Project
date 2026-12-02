@@ -160,7 +160,7 @@ main{
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
-	transition: 1s;
+	transition: 250ms;
 }
 
 .dropdown-list.is-open {
@@ -189,12 +189,12 @@ main{
 	background-color: var(--green-deep);
 	box-shadow: 0 0 21px #f1faee;
 	display: block;
-	transition: ease .5s;
+	transition: ease .25s;
 }
 
 .dropdown-item:hover::after {
 	width: 80%;
-	transition: ease .5s;
+	transition: ease .25s;
 }
 
 body::after {
