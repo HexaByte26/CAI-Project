@@ -269,3 +269,331 @@ main { padding-bottom: 96px; }
     .compare-table th,
     .compare-table td { padding: 14px 16px; }
 }
+
+/* ===== Synchronous Sequential Circuit section ===== */
+.topic-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 72px var(--gutter);
+}
+
+.topic-section .emphasis-header {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* Two-column card grid; .wide spans both columns */
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.topic-block { padding: clamp(24px, 3vw, 40px); }
+.topic-block.wide { grid-column: 1 / -1; }
+.topic-block.flush { padding: 8px; }
+.topic-block.takeaways { border-color: rgba(121, 224, 96, 0.4); }
+
+/* Card typography */
+.topic-block h2 {
+    margin-bottom: 16px;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #eef2ef;
+}
+
+.topic-block h2::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 14px;
+    vertical-align: middle;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    transform: rotate(45deg);
+}
+
+.topic-block h3 {
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.topic-block p {
+    font-size: clamp(15px, 1.5vw, 17px);
+    line-height: 1.8;
+    color: #bcc5bf;
+}
+
+/* keep long lines readable inside full-width cards */
+.topic-block.wide > p:not(.caption) { max-width: 80ch; }
+
+.topic-block code {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+}
+
+/* Side-by-side layout inside a card */
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+    margin-top: 28px;
+}
+
+.split:first-child { margin-top: 0; }
+
+.split.diagram-wide {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+}
+
+/* "Key idea" callout */
+.topic-block .key-idea {
+    margin: 0;
+    padding: 16px 20px;
+    border-left: 3px solid var(--green);
+    border-radius: 0 12px 12px 0;
+    background: rgba(121, 224, 96, 0.06);
+    color: #e6eae6;
+}
+
+.key-idea strong { color: var(--green); }
+
+/* Counting up / counting down cards */
+.rule-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.rule {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--green);
+    border-radius: 0 14px 14px 0;
+    background: rgba(121, 224, 96, 0.05);
+    font-size: clamp(15px, 1.5vw, 17px);
+    line-height: 1.7;
+    color: #bcc5bf;
+}
+
+.rule strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--green);
+}
+
+/* Diamond-bullet list */
+.topic-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.topic-list li {
+    position: relative;
+    padding-left: 24px;
+    line-height: 1.7;
+    color: #bcc5bf;
+}
+
+.topic-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    transform: rotate(45deg);
+}
+
+.topic-list strong { color: #eef2ef; }
+
+/* Tables */
+.table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.table-scroll.narrow {
+    max-width: 720px;
+    margin: 32px auto 0;
+}
+
+.topic-block.flush .table-scroll { border: 0; }
+
+.data-table {
+    width: 100%;
+    min-width: 340px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.data-table th,
+.data-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.data-table thead th {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    border-bottom: 2px solid rgba(121, 224, 96, 0.4);
+}
+
+.data-table tbody th { font-weight: 700; color: #eef2ef; }
+
+.data-table td {
+    font-family: 'JetBrains Mono', monospace;
+    color: #e6eae6;
+}
+
+.data-table tbody tr:last-child th,
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+.data-table tbody tr:hover { background: rgba(121, 224, 96, 0.07); }
+
+.count-table td:last-child { font-weight: 700; color: var(--green); }
+.count-table .repeat td { color: #8f9a93; }
+
+/* Advantages / disadvantages */
+.data-table.pros-cons { min-width: 520px; }
+
+.data-table.pros-cons th,
+.data-table.pros-cons td { text-align: left; }
+
+.data-table.pros-cons td {
+    font-family: inherit;
+    font-size: clamp(14px, 1.4vw, 16px);
+    color: #bcc5bf;
+}
+
+.data-table.pros-cons thead th:last-child {
+    color: #e8b25c;
+    border-bottom-color: rgba(232, 178, 92, 0.45);
+}
+
+/* Circuit diagrams: light card so a white-background image doesn't clash with the dark theme */
+.diagram { margin: 0; }
+
+.diagram-card {
+    padding: 16px;
+    border-radius: 14px;
+    background: #f1f4f2;
+}
+
+.diagram img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.diagram figcaption,
+.topic-block .caption {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+    color: #9aa59e;
+}
+
+.topic-block .caption { margin-top: 16px; }
+
+@media (max-width: 860px) {
+    .topic-section { padding: 48px var(--gutter); }
+
+    .topic-grid,
+    .split,
+    .split.diagram-wide,
+    .rule-pair { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .data-table th,
+    .data-table td { padding: 12px; }
+}
+
+/* ===== Asynchronous section additions ===== */
+
+/* Three cards in a row (same look as .rule-pair) */
+.rule-pair.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rule-pair:last-child { margin-bottom: 0; }
+
+/* Spacing for content that follows other content inside a card */
+.topic-block h3:not(:first-child) { margin-top: 32px; }
+.topic-block > .split + p { margin-top: 28px; }
+.topic-block p + .topic-list { margin-top: 14px; }
+.topic-block > p + .table-scroll { margin-top: 20px; }
+
+/* Full-width waveform figure */
+.diagram.full {
+    max-width: 900px;
+    margin: 24px auto 0;
+}
+
+/* Text-heavy tables: left-aligned, body font */
+.data-table.text-table { min-width: 480px; }
+
+.data-table.text-table th,
+.data-table.text-table td { text-align: left; }
+
+.data-table.text-table td {
+    font-family: inherit;
+    font-size: clamp(14px, 1.4vw, 16px);
+    color: #bcc5bf;
+}
+
+@media (max-width: 860px) {
+    .rule-pair.trio { grid-template-columns: 1fr; }
+}
+
+/* .topic-grid { gap: 64px 48px; }
+
+.topic-block.glass {
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.topic-block.glass::before { display: none; }
+
+/* Key Takeaways stays boxed, in the same dashed style as the note under the comparison table */
+.topic-block.glass.takeaways {
+    padding: clamp(24px, 3vw, 36px);
+    border: 1px dashed rgba(121, 224, 96, 0.4);
+    border-radius: 16px;
+    background: rgba(121, 224, 96, 0.04);
+}
+
+/* Tables get the frosted look instead (same recipe as .image-block) */
+.table-scroll,
+.topic-block.flush .table-scroll {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 24px 50px -20px #000;
+}
+
+@media (max-width: 860px) {
+    .topic-grid { gap: 48px; }
+} */

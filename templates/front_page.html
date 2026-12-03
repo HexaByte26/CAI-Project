@@ -20,10 +20,12 @@
                         Topics <span class="caret" aria-hidden="true"></span>
                     </button>
                     <ul class="dropdown-menu" id="topics-menu">
-                        <li><a href="#sequential-circuits">Sequential Circuits</a></li>
-                        <li><a href="#memory">The Secret Ingredient: Memory</a></li>
-                        <li><a href="#comparison">Combinational vs Sequential</a></li>
-                        <li><a href="#counters">Counters</a></li>
+                            <li><a href="#asynchronous">Asynchronous Sequential Circuit</a></li>
+                            <li class="sub-item"><a href="#ripple-up-counter">Ripple Up Counter</a></li>
+                            <li class="sub-item"><a href="#ripple-3bit">3-bit Ripple Counter</a></li>
+                            <li class="sub-item"><a href="#async-problems">Operating Modes and Problems</a></li>
+                            <li class="sub-item"><a href="#sync-vs-async">Synchronous vs. Asynchronous</a></li>
+                            <li class="sub-item"><a href="#async-takeaways">Key Takeaways</a></li>
                     </ul>
                 </li>
 
@@ -140,13 +142,380 @@
                 </ul>
             </div>
         </section>
-        <section class="title-section">
-            <h1 class="chrome-text">The Synchronous Sequential Circuits</h1>
+        <section class="topic-section" id="synchronous">
+            <div class="emphasis-header">
+                <h2 class="chrome-text">Synchronous Sequential Circuit</h2>
+            </div>
+
+            <div class="topic-grid">
+
+                <!-- Intro -->
+                <div class="topic-block wide glass">
+                    <div class="split">
+                        <p>In a synchronous sequential circuit, the state can change only at specific moments set by a shared clock signal. All flip-flops receive the same clock, so they update together.</p>
+                        <p class="key-idea"><strong>Key idea:</strong> the inputs can change at any time, but the circuit only looks at them on the clock edge.</p>
+                    </div>
+                </div>
+
+                <!-- Clock signal -->
+                <section class="topic-block wide glass" id="clock-signal">
+                    <div class="split">
+                        <div>
+                            <h2>The Clock Signal</h2>
+                            <p>The clock is a repeating square wave that alternates between 0 and 1.</p>
+                        </div>
+                        <ul class="topic-list">
+                            <li><strong>Rising (positive) edge:</strong> the clock goes from 0 to 1.</li>
+                            <li><strong>Falling (negative) edge:</strong> the clock goes from 1 to 0.</li>
+                            <li><strong>Edge-triggered:</strong> a flip-flop samples its inputs at only one of these edges.</li>
+                            <li><strong>Period (T):</strong> the time of one full cycle.</li>
+                            <li><strong>Frequency (f):</strong> <code>f = 1 / T</code></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 3-bit example -->
+                <section class="topic-block wide glass" id="three-bit-counter">
+                    <h2>Example: 3-bit Synchronous (Parallel) Circuit</h2>
+                    <p>In a synchronous counter, every flip-flop receives the same clock, so all output bits change at the same time with no ripple. Logic gates decide whether each stage toggles. With T flip-flops (Q<sub>2</sub> Q<sub>1</sub> Q<sub>0</sub>, where Q<sub>0</sub> is the least significant bit):</p>
+
+                    <div class="split diagram-wide">
+                        <div>
+                            <h3>Toggle inputs of the 3-bit synchronous counter</h3>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Flip Flop</th>
+                                            <th scope="col">Toggle Input</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><th scope="row">FF0</th><td>T<sub>0</sub> = 1</td></tr>
+                                        <tr><th scope="row">FF1</th><td>T<sub>1</sub> = Q<sub>0</sub></td></tr>
+                                        <tr><th scope="row">FF2</th><td>T<sub>2</sub> = Q<sub>1</sub> ∧ Q<sub>0</sub></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <figure class="diagram">
+                            <div class="diagram-card">
+                                <img src="{{ url_for('static', filename='images/sync_counter_3bit.png') }}"
+                                     alt="3-bit synchronous up counter: three T flip-flops sharing one clock, with an AND gate feeding the third">
+                            </div>
+                            <figcaption>A 3-bit up synchronous counter. All flip-flops share the same clock.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="table-scroll narrow">
+                        <table class="data-table count-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Clock pulse</th>
+                                    <th scope="col">Q<sub>2</sub></th>
+                                    <th scope="col">Q<sub>1</sub></th>
+                                    <th scope="col">Q<sub>0</sub></th>
+                                    <th scope="col">Decimal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                                <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+                                <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>2</td></tr>
+                                <tr><td>3</td><td>0</td><td>1</td><td>1</td><td>3</td></tr>
+                                <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>4</td></tr>
+                                <tr><td>5</td><td>1</td><td>0</td><td>1</td><td>5</td></tr>
+                                <tr><td>6</td><td>1</td><td>1</td><td>0</td><td>6</td></tr>
+                                <tr><td>7</td><td>1</td><td>1</td><td>1</td><td>7</td></tr>
+                                <tr class="repeat"><td>8</td><td>0</td><td>0</td><td>0</td><td>0 (repeats)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="caption">A 3-bit counter has 2<sup>3</sup> = 8 states, so it is called a MOD-8 counter.</p>
+                </section>
+
+                <!-- How a synchronous counter decides when to toggle -->
+                <section class="topic-block wide glass" id="toggle-rule">
+                    <h2>How a Synchronous Counter Decides When to Toggle</h2>
+                    <p>An asynchronous counter toggles a bit when the bit before it falls from 1 to 0. A synchronous counter cannot do that, because that would create a ripple. It uses a different pattern in the binary count instead:</p>
+
+                    <div class="rule-pair">
+                        <div class="rule">
+                            <strong>Counting up</strong>
+                            A bit is ready to toggle only when all lower bits are 1. For example, <code>0111</code> becomes <code>1000</code>.
+                        </div>
+                        <div class="rule">
+                            <strong>Counting down</strong>
+                            A bit is ready to toggle only when all lower bits are 0. For example, <code>1000</code> becomes <code>0111</code>.
+                        </div>
+                    </div>
+
+                    <p>With JK flip-flops, "ready to toggle" means <code>J = K = 1</code>. The first (least significant) flip-flop has <code>J = K = 1</code> all the time. Each higher flip-flop gets its J and K inputs from an AND gate that checks the lower bits. When the gate output is 0, the flip-flop is in hold mode and keeps its state.</p>
+                </section>
+
+                <!-- Down counter -->
+                <section class="topic-block wide glass" id="down-counter">
+                    <h2>Synchronous Down Counter</h2>
+                    <div class="split diagram-wide">
+                        <p>To count down, use the Q' outputs (which are 1 whenever Q is 0) to feed the AND gates.</p>
+                        <figure class="diagram">
+                            <div class="diagram-card">
+                                <img src="{{ url_for('static', filename='images/sync_counter_down_3bit.png') }}"
+                                     alt="3-bit synchronous down counter: three JK flip-flops sharing one clock, with the Q' outputs feeding the AND gates">
+                            </div>
+                            <figcaption>A 3-bit down synchronous counter.</figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- Up/Down + Applications (half width each) -->
+                <section class="topic-block glass" id="up-down-counter">
+                    <h2>Up/Down Counter</h2>
+                    <p>A counter can have an up/down control input. Two sets of AND gates detect the "up" and "down" patterns, and OR gates combine them into the J and K inputs. The control line enables only one of the two sets at a time.</p>
+                </section>
+
+                <section class="topic-block glass" id="applications">
+                    <h2>Applications</h2>
+                    <ul class="topic-list">
+                        <li>Registers (store multi-bit data)</li>
+                        <li>Shift registers (serial-in, parallel-out)</li>
+                        <li>Counters (up, down, ring, Johnson)</li>
+                        <li>FSMs (vending machine, traffic lights, sequence detectors)</li>
+                        <li>CPU internals (program counter, pipelines)</li>
+                    </ul>
+                </section>
+
+                <!-- Advantages / disadvantages -->
+                <div class="topic-block wide flush glass">
+                    <div class="table-scroll">
+                        <table class="data-table pros-cons">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Advantages</th>
+                                    <th scope="col">Disadvantages</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Predictable and easy to design</td><td>Speed is limited by the slowest path</td></tr>
+                                <tr><td>Glitches between clock edges are ignored</td><td>Clock distribution uses power</td></tr>
+                                <tr><td>No ripple: all bits change together</td><td>Clock skew can cause errors</td></tr>
+                                <tr><td>Standard in FPGAs and CPUs</td><td>Needs a clock source and extra gates</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Key takeaways -->
+                <section class="topic-block wide glass takeaways" id="key-takeaways">
+                    <h2>Key Takeaways</h2>
+                    <ul class="topic-list">
+                        <li>Synchronous circuits change state only on a clock edge.</li>
+                        <li>All flip-flops share one common clock.</li>
+                        <li>A synchronous up counter toggles a bit when all lower bits are 1; a down counter when all lower bits are 0.</li>
+                        <li>They are easier to design and more reliable than asynchronous circuits.</li>
+                        <li>Counters, registers, and FSMs are the classic examples.</li>
+                    </ul>
+                </section>
+
+            </div>
         </section>
-        <div class="emphasis-header">
-                <h2 class="chrome-text">The Secret Ingredient: Memory</h2>
-                <p>Unlike basic logic circuits, sequential circuits have something special. They don't just react; they remember. Here is how they decide what to do:</p>
-        </div>
+
+        <section class="topic-section" id="asynchronous">
+            <div class="emphasis-header">
+                <h2 class="chrome-text">Asynchronous Sequential Circuit</h2>
+            </div>
+
+            <div class="topic-grid">
+
+                <!-- Intro -->
+                <div class="topic-block wide glass">
+                    <div class="split">
+                        <p>An asynchronous sequential circuit has no common clock. Its state changes immediately when an input changes, or when the output of one stage triggers the next.</p>
+                        <p class="key-idea"><strong>Key idea:</strong> the circuit reacts to input changes as they happen. Its memory is basically feedback loops plus gate delays.</p>
+                    </div>
+                </div>
+
+                <!-- What it relies on -->
+                <section class="topic-block wide glass" id="no-clock">
+                    <h2>Instead of a clock, it relies on:</h2>
+                    <div class="rule-pair trio">
+                        <div class="rule"><strong>Feedback</strong> from the output back to the input</div>
+                        <div class="rule"><strong>Propagation delay</strong> of the gates (this acts as the memory)</div>
+                        <div class="rule"><strong>Input changes</strong> (events) to trigger state changes</div>
+                    </div>
+                </section>
+
+                <!-- Ripple up counter -->
+                <section class="topic-block wide glass" id="ripple-up-counter">
+                    <h2>Building an Asynchronous (Ripple) Up Counter</h2>
+
+                    <div class="split diagram-wide">
+                        <p>Start with four JK flip-flops, all set to toggle mode (<code>J = K = 1</code>). Their Q outputs are the four bits of the count.</p>
+                        <figure class="diagram">
+                            <div class="diagram-card">
+                                <img src="{{ url_for('static', filename='images/async_jk_toggle.png') }}"
+                                     alt="Four JK flip-flops in toggle mode with J and K tied to Vdd; the clock connections between stages are still unconnected">
+                            </div>
+                            <figcaption>Four JK flip-flops in toggle mode.</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="split diagram-wide">
+                        <p>Now connect the clocks. Only the first flip-flop gets the external clock. Each next flip-flop is clocked by the output of the previous one. With negative-edge triggered flip-flops (the small bubble on the clock input), connect each clock input to the Q output of the flip-flop before it. When that bit falls from 1 to 0, the falling edge toggles the next bit.</p>
+                        <figure class="diagram">
+                            <div class="diagram-card">
+                                <img src="{{ url_for('static', filename='images/async_up_counter_4bit.png') }}"
+                                     alt="Four-bit asynchronous up counter: the external clock drives the first flip-flop and each Q output drives the clock input of the next">
+                            </div>
+                            <figcaption>A four-bit "up" counter.</figcaption>
+                        </figure>
+                    </div>
+
+                    <p>When this circuit is clocked by a repeating pulse source, it produces these output waveforms. Notice that the clock does not need a 50% duty cycle, because every output bit comes from its own flip-flop.</p>
+                    <figure class="diagram full">
+                        <div class="diagram-card">
+                            <img src="{{ url_for('static', filename='images/async_waveforms_4bit.png') }}"
+                                 alt="Output waveforms of the four-bit up counter: each higher bit toggles at half the rate of the bit before it">
+                        </div>
+                        <figcaption>Output waveforms of the four-bit up counter.</figcaption>
+                    </figure>
+                </section>
+
+                <!-- 3-bit ripple counter -->
+                <section class="topic-block wide glass" id="ripple-3bit">
+                    <h2>Example: 3-bit Ripple Counter</h2>
+                    <div class="split diagram-wide">
+                        <div>
+                            <p>With T flip-flops (<code>T = 1</code>, always toggling) triggered on the falling edge:</p>
+                            <ul class="topic-list">
+                                <li>CLK clocks FF0</li>
+                                <li>Q<sub>0</sub> clocks FF1</li>
+                                <li>Q<sub>1</sub> clocks FF2</li>
+                            </ul>
+                        </div>
+                        <figure class="diagram">
+                            <div class="diagram-card">
+                                <img src="{{ url_for('static', filename='images/async_ripple_3bit.png') }}"
+                                     alt="3-bit asynchronous ripple counter built from three T flip-flops, each clocked by the output of the one before it">
+                            </div>
+                            <figcaption>A 3-bit asynchronous (ripple) counter. Each stage is clocked by the stage before it.</figcaption>
+                        </figure>
+                    </div>
+                    <p>Each stage divides the frequency by 2: <code>Q<sub>0</sub> = CLK / 2</code>, <code>Q<sub>1</sub> = CLK / 4</code>, <code>Q<sub>2</sub> = CLK / 8</code>.</p>
+                </section>
+
+                <!-- Operating modes and common problems -->
+                <section class="topic-block wide glass" id="async-problems">
+                    <h2>Operating Modes and Common Problems</h2>
+                    <p>A counter can have an up/down control input. Two sets of AND gates detect the "up" and "down" patterns, and OR gates combine them into the J and K inputs. The control line enables only one of the two sets at a time.</p>
+
+                    <div class="split">
+                        <div>
+                            <h3>Fundamental Mode</h3>
+                            <p>Asynchronous circuits are usually assumed to work in fundamental mode:</p>
+                            <ul class="topic-list">
+                                <li>Only one input changes at a time.</li>
+                                <li>The circuit has enough time to settle into a stable state before the next change.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>Race Conditions</h3>
+                            <p>A race happens when two or more state variables must change at the same time, but different gate delays make them change at slightly different moments.</p>
+                        </div>
+                    </div>
+
+                    <h3>Types of races</h3>
+                    <div class="table-scroll">
+                        <table class="data-table text-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Meaning</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Non-critical race</th><td>The circuit ends in the correct stable state no matter which variable changes first.</td></tr>
+                                <tr><th scope="row">Critical race</th><td>The final stable state depends on which variable changes first, which gives wrong behavior.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Hazards (Glitches)</h3>
+                    <div class="split">
+                        <div>
+                            <p>A hazard is an unwanted, brief pulse caused by unequal delays in the logic.</p>
+                            <ul class="topic-list">
+                                <li><strong>Static hazard:</strong> the output should stay constant but glitches.</li>
+                                <li><strong>Dynamic hazard:</strong> the output should change once but changes several times.</li>
+                            </ul>
+                        </div>
+                        <p class="key-idea">In synchronous circuits a glitch is usually harmless because it is ignored between clock edges. In asynchronous circuits, a glitch can change the stored state.</p>
+                    </div>
+                </section>
+
+                <!-- Synchronous vs. asynchronous (rows rebuilt by me; check against your original) -->
+                <section class="topic-block wide glass" id="sync-vs-async">
+                    <h2>Synchronous vs. Asynchronous</h2>
+                    <p>Comparison of synchronous and asynchronous sequential circuits.</p>
+                    <div class="table-scroll">
+                        <table class="data-table text-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Feature</th>
+                                    <th scope="col">Synchronous</th>
+                                    <th scope="col">Asynchronous</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">Clock</th><td>One common clock</td><td>No common clock</td></tr>
+                                <tr><th scope="row">State changes</th><td>Only on a clock edge</td><td>Whenever inputs change</td></tr>
+                                <tr><th scope="row">Counter bits</th><td>All change together</td><td>Change one after another (ripple)</td></tr>
+                                <tr><th scope="row">Speed</th><td>Limited by the slowest path</td><td>Delays accumulate in ripple counters</td></tr>
+                                <tr><th scope="row">Design</th><td>Easier to design and debug</td><td>Harder to design and debug</td></tr>
+                                <tr><th scope="row">Glitches</th><td>Ignored between clock edges</td><td>Can change the stored state</td></tr>
+                                <tr><th scope="row">Power</th><td>Clock distribution uses power</td><td>Lower power in some designs</td></tr>
+                                <tr><th scope="row">Typical examples</th><td>Synchronous counters, registers, FSMs</td><td>Ripple counters</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Advantages / disadvantages -->
+                <section class="topic-block wide glass" id="async-pros-cons">
+                    <h2>Advantages and Disadvantages</h2>
+                    <div class="table-scroll">
+                        <table class="data-table text-table pros-cons">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Advantages</th>
+                                    <th scope="col">Disadvantages</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Simple hardware (a ripple counter needs few gates)</td><td>Harder to design and debug</td></tr>
+                                <tr><td>No clock distribution needed</td><td>Races and hazards</td></tr>
+                                <tr><td>Reacts immediately to inputs</td><td>Delays accumulate (ripple effect, false counts)</td></tr>
+                                <tr><td>Lower power in some designs</td><td>Limited maximum speed for ripple counters</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Key takeaways -->
+                <section class="topic-block wide glass takeaways" id="async-takeaways">
+                    <h2>Key Takeaways</h2>
+                    <ul class="topic-list">
+                        <li>Asynchronous circuits have no common clock. State changes when inputs change.</li>
+                        <li>A ripple counter is the most common example: each flip-flop clocks the next.</li>
+                        <li>Strobing hides the false counts from circuits that read the counter.</li>
+                        <li>Races and hazards are the main design challenges.</li>
+                        <li>Synchronous design is more common in practice because it is more predictable.</li>
+                    </ul>
+                </section>
+
+            </div>
+        </section>
     </main>
 </body>
 </html>

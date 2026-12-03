@@ -209,5 +209,5 @@ section[id] { scroll-margin-top: 90px; }
 
 @media (max-width: 600px) {
     .smart-nav nav ul { gap: 18px; }
-    .dropdown-menu { min-width: 220px; }
+    .dropdown-menu { min-width: 220px; max-height: 70vh; overflow-y: auto; }
 }
