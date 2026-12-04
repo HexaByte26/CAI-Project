@@ -11,7 +11,8 @@
 }
 
 html{
-	font-family: 'JetBrains Mono', monospace;
+	/* font-family: 'JetBrains Mono', monospace; */
+	font-family: 'Monserrat';
 }
 
 body {
@@ -248,9 +249,13 @@ body::after {
 .hero_subtitle {
 	margin: 0 0 5px 0;
 	color: white;
-	font-size: 12pt;
+	font-size: 2em;
 	font-weight: 300;
-	text-shadow: 0 0 28px rgba(47, 244, 37, 0.53);
+	text-shadow: 
+		0 5px 10px rgba(34, 165, 27, 1),
+		0 -5px 10px rgba(34, 165, 27, 1),
+		5px 0 10px rgba(34, 165, 27, 1),
+		-5px 0 10px rgba(34, 165, 27, 1);
 }
 
 .content{

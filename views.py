@@ -26,5 +26,6 @@ def sub_topic(number):
   return render_template(f'sub_topic_{number}_gen.html')
 
 @views.route('/user-<tup_id>')
-def user(tup_id):
+@views.route('/dashboard')
+def user():
   return render_template('dashboard.html')

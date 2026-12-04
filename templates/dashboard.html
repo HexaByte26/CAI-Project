@@ -1,5 +1,28 @@
 {% extends 'base.html'%}
 {% block title %}Dashboard | Sequential Circuit{% endblock %}
+{% block hero_section %}
+<section class="hero_section">
+	<h1 class="user-greeting">Hello, User!</h1>
+</section>
+{% endblock %}
 {% block main_content%}
-
+<section class="content">
+	<div class="dashbaord-content-wrapper">
+		<div class="control-buttons-wrapper">
+			<button>&larr; Back</button>
+			<a href="/logout">Log Out</a>
+		</div>
+		<div class="user-details-wrapper">
+			<h1 class="user-details-heading">Account Details:</h1>
+			<div class="user-details-content">
+				<label for="" class="tupc-id">TUPC-ID:</label>
+				<p class="tupc-id-content"></p>
+				<label for="" class="gsfe-email">Email:</label>
+				<p class="gsfe-email-content"></p>
+				<label for="" class="name">Name:</label>
+				<p class="name-content"></p>
+			</div>
+		</div>
+	</div>
+</section>
 {% endblock %}

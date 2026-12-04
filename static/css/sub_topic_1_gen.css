@@ -113,6 +113,10 @@
 	padding: 0.5rem;
 }
 
+.classifications-wrapper > .heading {
+	font-size: 3rem;
+}
+
 /* Advantages vs. Disadvantages list formatting inside .classification-card */
 .classification-card-wrapper {
 	align-items: stretch;

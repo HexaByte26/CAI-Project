@@ -60,24 +60,5 @@
 		</div>
 		<p id="decade-counter-footer">From the circuit diagram, a NAND gate is connected to Q3 and Q1 and its output is fed to the clear input because the binary representation of 10 is 1010. When Q3 and Q1 both become 1, the NAND gate output goes low, activating the clear input, so the counter resets at 10 and starts counting again from 0.</p>
 	</div>
-
-	<!-- <div class="three-card-layout-wrapper">
-		<h1>Decade Counter (Mod-10):</h1>
-
-		<div class="three-card-layout">
-			<div class="card-item">
-				<span class="card-image"><img src="{{ url_for('static', filename='') }}" alt="decade_counter_overview"></span>
-				<p class="card-body-text"><span>Ten-State Cycle:</span> Counts ten states (commonly 0 to 9, or any ten states within 0 to 15 in a 4-bit counter) before resetting to its initial state.</p>
-			</div>
-			<div class="card-item">
-				<span class="card-image"><img src="{{ url_for('static', filename='') }}" alt="decade_counter_truth_table"></span>
-				<p class="card-body-text"><span>Truth Table Logic:</span> Tracks binary states across Q3, Q2, Q1, and Q0 until reaching binary 10 (1010).</p>
-			</div>
-			<div class="card-item">
-				<span class="card-image"><img src="{{ url_for('static', filename='') }}" alt="decade_counter_circuit_diagram"></span>
-				<p class="card-body-text"><span>NAND Reset Mechanism:</span> A NAND gate connected to Q3 and Q1 drives the clear input low at 1010, resetting the counter to 0.</p>
-			</div>
-		</div>
-	</div> -->
 </section>
 {% endblock %}
