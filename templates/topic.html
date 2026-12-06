@@ -1,6 +1,7 @@
 {% extends "base.html"%}
 {% block title%}Home | Counters{% endblock %}
 {% block hero_section %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/topic.css')}}">
 <section class="hero_section hero_section_box_shadow">
 	<h1 class="hero_title">Sequential Logic Circuit</h1>
 	<h2 class="hero_subtitle">Asynchronous Counter and Synchronous Counter</h2>
@@ -54,6 +55,52 @@
 				<p class="card-body-text"><span>Event and pulse counting:</span> Tally external pulses in industrial sensors, counters, or measurement tools.</p>
 			</div>
 		</div>
+	</div>
+
+	<div class="counter-differences-wrapper">
+		<h2 class="counter-differences-heading">Synchronous vs. Asynchronous Counter</h2>
+		<table border="1" cellpadding="8" cellspacing="0" class="counter-differences-table">
+			<thead>
+				<tr>
+					<th>Synchronous Counter</th>
+					<th>Asynchronous Counter</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>In synchronous counter we use a universal clock that is common to all flip flops through out the circuit.</td>
+					<td>In asynchronous counter main clock is only applied to the first flip flop and then for rest of flip flops the output of previous flip flop is taken as a clock.</td>
+				</tr>
+				<tr>
+					<td>Synchronous Counter is faster in operation as compared to Asynchronous Counter.</td>
+					<td>Asynchronous Counter is slower as compared to synchronous counter in operation.</td>
+				</tr>
+				<tr>
+					<td>Synchronous Counter does not produce any decoding errors.</td>
+					<td>Asynchronous Counter produces decoding error.</td>
+				</tr>
+				<tr>
+					<td>Synchronous Counter is also called Parallel Counter.</td>
+					<td>Asynchronous Counter is also called Serial Counter.</td>
+				</tr>
+				<tr>
+					<td>Synchronous Counter designing as well implementation are complex due to increasing the number of states.</td>
+					<td>Asynchronous Counter designing as well as implementation is very easy.</td>
+				</tr>
+				<tr>
+					<td>Synchronous Counter will operate in any desired count sequence.</td>
+					<td>Asynchronous Counter will operate only in fixed count sequence (UP/DOWN).</td>
+				</tr>
+				<tr>
+					<td>Synchronous Counter examples are: Ring counter, Johnson counter.</td>
+					<td>Asynchronous Counter examples are: Ripple UP counter, Ripple DOWN counter.</td>
+				</tr>
+				<tr>
+					<td>In synchronous counter, propagation delay is less.</td>
+					<td>In asynchronous counter, there is high propagation delay.</td>
+				</tr>
+			</tbody>
+		</table>
 	</div>
 
 </section>

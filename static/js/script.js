@@ -53,3 +53,16 @@ document.addEventListener('DOMContentLoaded', () => {
 	  });
 	});
   });
+
+const backToTopBtn = document.querySelector('.back-to-top-button');
+window.addEventListener('scroll', () => {
+if (window.scrollY > 100) {
+	backToTopBtn.classList.add('visible');
+} else {
+	backToTopBtn.classList.remove('visible');
+}
+});
+
+backToTopBtn.addEventListener('click', () => {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});

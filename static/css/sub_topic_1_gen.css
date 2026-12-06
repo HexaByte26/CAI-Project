@@ -3,13 +3,12 @@
 /* Hero adjustments specific to Asynchronous Counter */
 .hero_section{
 	background-color: var(--light-green);
-	background-image: radial-gradient(circle,rgba(0, 0, 0, 0.14) 0%, rgba(217, 247, 209, 0.29) 100%), url(../images/hero-section-bg-2.jpg);
+	background-image: radial-gradient(circle,rgba(0, 0, 0, 0.14) 0%, rgba(217, 247, 209, 0.29) 100%), url(../images/hero-section-bg-3.jpg);
 	background-size: cover;
 }
 
 .hero_section .hero_subtitle {
 	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: var(--lighter-green);
 }
 
@@ -43,6 +42,33 @@
 	height: 1.35rem;
 	border-radius: 50%;
 	background-color: var(--green-deep);
+}
+
+.content{
+	padding: 150px 100px;
+	display: flex;
+	flex-direction: column;
+	row-gap: 150px;
+	background-color: var(--lighter-green);
+}
+
+.hero_title {
+	margin: 5px 0 0 0;
+	color: white;
+	font-size: 2rem;
+	text-shadow: 0 0 28px rgba(47, 244, 37, 0.53);
+}
+
+.hero_subtitle {
+	margin: 0 0 5px 0;
+	color: white;
+	font-size: 2em;
+	font-weight: 300;
+	text-shadow: 
+		0 5px 10px rgba(34, 165, 27, 1),
+		0 -5px 10px rgba(34, 165, 27, 1),
+		5px 0 10px rgba(34, 165, 27, 1),
+		-5px 0 10px rgba(34, 165, 27, 1);
 }
 
 .content > div:nth-child(1) {
