@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, abort, redirect, url_for
+from flask import Blueprint, render_template, abort, redirect, url_for, session
 
 views = Blueprint('views', __name__)
 
@@ -22,13 +22,19 @@ def sub_topic(number):
 
 @views.route('/dashboard')
 def dashboard():
-  return render_template('dashboard.html')
+  user_data = session.get('user')
+  return render_template('dashboard.html', user=user_data)
 
 @views.route('/logout')
 def logout():
-  # placeholder until real login sessions exist
+  session.pop('user', None)
   return redirect(url_for('views.front_page'))
 
 @views.route('/user-<tup_id>')
 def user(tup_id):
-  return render_template('dashboard.html')
+  user_data = session.get('user') or {'tupc_id': tup_id}
+  return render_template('dashboard.html', user=user_data)
+
+@views.route('/quiz')
+def quiz():
+  return render_template('quiz.html')

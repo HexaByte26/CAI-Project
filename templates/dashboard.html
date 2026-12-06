@@ -1,29 +1,130 @@
-{% extends 'base.html'%}
-{% block title %}Dashboard | Sequential Circuit{% endblock %}
-{% block hero_section %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css')}}">
-<section class="hero_section">
-	<h1 class="user-greeting">Hello, User!</h1>
-</section>
+{% extends "base.html" %}
+
+{% block title %}Account Dashboard | Sequential Circuits{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
 {% endblock %}
-{% block main_content%}
-<section class="content">
-	<div class="dashboard-content-wrapper">
-		<div class="control-buttons-wrapper">
-			<button class="control-buttons-item">&larr;  Back</button>
-			<a href="/logout" class="control-buttons-item">Log Out</a>
-		</div>
-		<div class="user-details-wrapper">
-			<h1 class="user-details-heading">Account Details:</h1>
-			<div class="user-details-content">
-				<label for="" class="tupc-id">TUPC-ID:</label>
-				<p class="tupc-id-content">TUPC-24-0219</p>
-				<label for="" class="gsfe-email">Email:</label>
-				<p class="gsfe-email-content">juan.delacruz@gsfe.tupcavite.edu.ph</p>
-				<label for="" class="name">Name:</label>
-				<p class="name-content">Juan J. Dela Cruz</p>
-			</div>
-		</div>
-	</div>
-</section>
+
+{% block main_content %}
+<div class="dashboard-container">
+    <section class="account-header-card">
+        <div class="account-identity">
+            <div class="avatar-circle">
+                {{ (user.fname[0] if user and user.fname else 'S') | upper }}
+            </div>
+            <div class="account-meta">
+                <h1>
+                    {% if user and user.fname %}
+                        {{ user.fname }} {{ user.lname }}
+                    {% else %}
+                        Guest Student
+                    {% endif %}
+                </h1>
+                <p>
+                    {{ user.tupc_id if user and user.tupc_id else 'TUPC-XX-XXXX' }}
+                    &bull;
+                    {{ user.gsfe_email if user and user.gsfe_email else 'Computer Engineering Technology' }}
+                </p>
+            </div>
+        </div>
+        <div class="account-actions">
+            <a href="{{ url_for('views.quiz') }}" class="btn-primary">Take Quiz</a>
+            {% if user and user.tupc_id %}
+                <a href="{{ url_for('views.logout') }}" class="btn-danger">Log Out</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="btn-primary">Log In</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">Modules Available</span>
+            <strong class="stat-value">3 Topics</strong>
+            <span class="stat-sub">Sequential, Async &amp; Sync Counters</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Quiz Question Bank</span>
+            <strong class="stat-value">40 Items</strong>
+            <span class="stat-sub">20 Easy &bull; 10 Medium &bull; 10 Hard</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Latest Quiz Score</span>
+            <strong class="stat-value" id="dash-best-score">{{ latest_score if latest_score is defined else '—' }}</strong>
+            <span class="stat-sub" id="dash-score-status">Ready for assessment</span>
+        </div>
+    </section>
+
+    <section class="dashboard-panels">
+        <div class="panel-card">
+            <h2>Course Modules</h2>
+            <ul class="module-list">
+                <li>
+                    <div>
+                        <strong>1. Sequential Logic Circuit</strong>
+                        <span>Core principles, clock pulses, and state transitions</span>
+                    </div>
+                    <a href="{{ url_for('views.sequential_circuit') }}" class="panel-link">Open &rarr;</a>
+                </li>
+                <li>
+                    <div>
+                        <strong>2. Asynchronous Counter</strong>
+                        <span>Ripple counters, cumulative propagation delay, and decade counters</span>
+                    </div>
+                    <a href="{{ url_for('views.sub_topic', number=1) }}" class="panel-link">Open &rarr;</a>
+                </li>
+                <li>
+                    <div>
+                        <strong>3. Synchronous Counter</strong>
+                        <span>Parallel clocking, Ring &amp; Johnson counters, and custom sequences</span>
+                    </div>
+                    <a href="{{ url_for('views.sub_topic', number=2) }}" class="panel-link">Open &rarr;</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="panel-card">
+            <h2>Student Profile</h2>
+            <div class="detail-rows">
+                <div class="detail-row">
+                    <span>TUPC ID</span>
+                    <strong>{{ user.tupc_id if user and user.tupc_id else 'Not Signed In' }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Full Name</span>
+                    <strong>
+                        {% if user and user.fname %}
+                            {{ user.fname }} {{ user.lname }}
+                        {% else %}
+                            —
+                        {% endif %}
+                    </strong>
+                </div>
+                <div class="detail-row">
+                    <span>GSFE Email</span>
+                    <strong>{{ user.gsfe_email if user and user.gsfe_email else '—' }}</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Session Status</span>
+                    <strong class="status-online">{{ 'Signed In' if user and user.tupc_id else 'Guest Mode' }}</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const savedScore = localStorage.getItem("cai_latest_quiz_score");
+    const savedTotal = localStorage.getItem("cai_latest_quiz_total");
+    const scoreEl = document.getElementById("dash-best-score");
+    const statusEl = document.getElementById("dash-score-status");
+
+    if (savedScore !== null && savedTotal !== null && scoreEl.textContent.trim() === "—") {
+        scoreEl.textContent = `${savedScore} / ${savedTotal}`;
+        statusEl.textContent = "Saved from recent browser session";
+    }
+});
+</script>
 {% endblock %}

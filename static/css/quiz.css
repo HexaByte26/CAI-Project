@@ -1,0 +1,247 @@
+/* Matches the dark circuit-grid aesthetic and smart-nav clearance in base.css */
+.quiz-container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 6.5rem 1.5rem 4rem;
+    color: #e2e8f0;
+}
+
+.quiz-header {
+    background: rgba(20, 24, 22, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    margin-bottom: 1.75rem;
+}
+
+.quiz-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: 0.02em;
+}
+
+.quiz-header p {
+    margin: 0 0 1.4rem;
+    color: #94a3b8;
+    font-size: 0.98rem;
+}
+
+.quiz-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.15rem;
+}
+
+.difficulty-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tab-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.tab-btn.active {
+    background: rgba(74, 222, 128, 0.16);
+    color: #4ade80;
+    border-color: #4ade80;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.2);
+}
+
+.score-badge {
+    background: rgba(15, 23, 42, 0.85);
+    color: #4ade80;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+/* Question Cards */
+.question-card {
+    background: rgba(20, 24, 22, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #4ade80;
+    border-radius: 12px;
+    padding: 1.6rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.2s ease;
+}
+
+.question-card.easy { border-left-color: #4ade80; }
+.question-card.medium { border-left-color: #fbbf24; }
+.question-card.hard { border-left-color: #f87171; }
+
+.question-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.badge {
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.badge.easy {
+    background: rgba(74, 222, 128, 0.14);
+    color: #4ade80;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.badge.medium {
+    background: rgba(251, 191, 36, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.badge.hard {
+    background: rgba(248, 113, 113, 0.14);
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.question-text {
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 1.15rem;
+    line-height: 1.55;
+}
+
+/* Answer Buttons */
+.options-grid {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.option-btn {
+    text-align: left;
+    padding: 0.85rem 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #e2e8f0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    transition: all 0.18s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.32);
+    transform: translateX(3px);
+}
+
+.option-btn:disabled {
+    cursor: default;
+}
+
+.option-btn.correct {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: #22c55e;
+    color: #bbf7d0;
+    font-weight: 600;
+}
+
+.option-btn.incorrect {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #fecaca;
+}
+
+/* Explanation Box */
+.explanation-box {
+    display: none;
+    margin-top: 1.1rem;
+    padding: 0.95rem 1.1rem;
+    background: rgba(15, 23, 42, 0.7);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.explanation-box strong {
+    color: #4ade80;
+}
+
+.explanation-box.visible {
+    display: block;
+}
+
+/* Footer Controls */
+.quiz-footer {
+    text-align: center;
+    margin: 2.25rem 0 1rem;
+}
+
+.btn-secondary {
+    padding: 0.75rem 1.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(74, 222, 128, 0.18);
+    border-color: #4ade80;
+    color: #4ade80;
+}
+
+@media (max-width: 640px) {
+    .quiz-container {
+        padding: 5.5rem 1rem 3rem;
+    }
+
+    .quiz-header,
+    .question-card {
+        padding: 1.25rem;
+    }
+}
