@@ -1,0 +1,31 @@
+/* Independent Stylesheet for Log In Page (login.html)
+   Pairs with signup.css and uses the shared green palette tokens:
+   --lighter-green: #f1faee;
+   --light-green:   #a5dd96;
+   --green:         #79e060;
+   --green-deep:    #3fae35;
+   --on-green:      #07130a;
+*/
+
+.login-form {
+	gap: 1.25rem;
+}
+
+.label-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.forgot-link {
+	font-size: 0.78rem;
+	font-weight: 500;
+	color: var(--green-deep);
+	text-decoration: none;
+}
+
+.forgot-link:hover,
+.forgot-link:focus-visible {
+	text-decoration: underline;
+}

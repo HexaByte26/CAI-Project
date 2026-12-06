@@ -1,0 +1,102 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sign Up | Counters</title>
+</head>
+<body>
+	<section class="sign-up-page-wr">
+		
+	</section>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sign Up | Sequential Circuit</title>
+	<link rel="stylesheet" href="/static/css/sign-up.css">
+</head>
+<body>
+	<main class="auth-layout">
+		<!-- Left Brand & Visual Panel (inspired by topic.html hero_section) -->
+		<section class="auth-hero">
+			<div class="auth-brand">
+				<img src="/static/images/acts-logo.png" alt="ACTS Logo" class="acts-logo">
+				<span class="brand-tag">Sequential Logic Circuit</span>
+			</div>
+
+			<div class="hero-copy">
+				<h1 class="hero_title">Create Your Account</h1>
+				<p class="hero_subtitle">Master Asynchronous &amp; Synchronous Counters, Timing Diagrams, and Logic Quizzes.</p>
+			</div>
+
+			<ul class="hero-highlights">
+				<li>Track your Sequential Logic Quiz scores</li>
+				<li>Bookmark circuit &amp; timing diagram modules</li>
+				<li>Compare Ripple vs. Parallel Counter behavior</li>
+			</ul>
+
+			<a href="/topic" class="back-home-link">&larr; Back to Sequential Logic Circuit</a>
+		</section>
+
+		<!-- Right Form Panel (styled with base.css tokens & card structure) -->
+		<section class="auth-form-panel">
+			<div class="auth-card">
+				<div class="auth-card-header">
+					<h2>Sign Up</h2>
+					<p>Enter your TUPC and GSFE credentials to get started.</p>
+				</div>
+
+				<form class="signup-form" action="#" method="post">
+					<div class="form-row">
+						<div class="form-group">
+							<label for="tupc-id">TUPC ID</label>
+							<input type="text" id="tupc-id" name="tupc_id" placeholder="TUPC-XX-XXXX" required>
+						</div>
+						<div class="form-group">
+							<label for="gsfe-email">GSFE Email</label>
+							<input type="email" id="gsfe-email" name="gsfe_email" placeholder="student@gsfe.tup.edu.ph" required>
+						</div>
+					</div>
+
+					<div class="form-row">
+						<div class="form-group">
+							<label for="fname">First Name</label>
+							<input type="text" id="fname" name="fname" placeholder="Juan" required>
+						</div>
+						<div class="form-group">
+							<label for="lname">Last Name</label>
+							<input type="text" id="lname" name="lname" placeholder="Dela Cruz" required>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="password">Password</label>
+						<input type="password" id="password" name="password" placeholder="Create a strong password" minlength="8" required>
+					</div>
+
+					<div class="form-group">
+						<label for="confirm-password">Confirm Password</label>
+						<input type="password" id="confirm-password" name="confirm_password" placeholder="Re-enter your password" minlength="8" required>
+					</div>
+
+					<label class="checkbox-label">
+						<input type="checkbox" name="terms" required>
+						<span>I agree to the Terms of Use and Privacy Policy.</span>
+					</label>
+
+					<button type="submit" class="submit-btn">Create Account</button>
+				</form>
+
+				<p class="auth-switch">
+					Already have an account? <a href="/login">Log in</a>
+				</p>
+			</div>
+		</section>
+	</main>
+</body>
+</html>

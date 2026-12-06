@@ -1,0 +1,29 @@
+{% extends 'base.html'%}
+{% block title %}Dashboard | Sequential Circuit{% endblock %}
+{% block hero_section %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css')}}">
+<section class="hero_section">
+	<h1 class="user-greeting">Hello, User!</h1>
+</section>
+{% endblock %}
+{% block main_content%}
+<section class="content">
+	<div class="dashboard-content-wrapper">
+		<div class="control-buttons-wrapper">
+			<button class="control-buttons-item">&larr;  Back</button>
+			<a href="/logout" class="control-buttons-item">Log Out</a>
+		</div>
+		<div class="user-details-wrapper">
+			<h1 class="user-details-heading">Account Details:</h1>
+			<div class="user-details-content">
+				<label for="" class="tupc-id">TUPC-ID:</label>
+				<p class="tupc-id-content">TUPC-24-0219</p>
+				<label for="" class="gsfe-email">Email:</label>
+				<p class="gsfe-email-content">juan.delacruz@gsfe.tupcavite.edu.ph</p>
+				<label for="" class="name">Name:</label>
+				<p class="name-content">Juan J. Dela Cruz</p>
+			</div>
+		</div>
+	</div>
+</section>
+{% endblock %}

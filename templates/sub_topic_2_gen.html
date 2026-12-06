@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Synchronous Counter | Counters{% endblock %}
+{% block hero_section %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/topic.css')}}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sub_topic_2_gen.css')}}">
+<section class="hero_section hero_section_box_shadow">
+	<h1 class="hero_title">Synchronous Counter</h1>
+	<h2 class="hero_subtitle">Parallel Counter &amp; Global Clock Synchronization</h2>
+</section>
+{% endblock %}
+{% block main_content %}
+<section class="content">
+	<div>
+		<p>Unlike an asynchronous counter, a <i>Synchronous Counter</i> uses a single global clock that drives all flip-flops simultaneously, so all outputs change in parallel. Its main advantage is that it can operate at higher frequencies because it does not suffer from cumulative delay, as the same clock is applied to every flip-flop. Hence, it is also called a <i>parallel counter</i>.</p>
+		<ul class="pill-list">
+			<li class="pill-item">A universal clock controls all flip-flops at once.</li>
+			<li class="pill-item">All flip-flops change state together for precise timing.</li>
+		</ul>
+	</div>
+
+	<div class="diagram-wrapper">
+		<div class="flex-column">
+			<div class="image-wrapper">
+				<img src="{{ url_for('static', filename='images/synchronous-counter-circuit-diagram.png')}}" alt="synchronous-counter-circuit-diagram">
+				<div>
+					<p>Circuit Diagram</p>
+				</div>
+			</div>
+			<div class="image-wrapper">
+				<img src="{{ url_for('static', filename='images/synchronous-counter-timing-diagram.png')}}" alt="synchronous-counter-timing-diagram">
+				<div>
+					<p>Timing Diagram</p>
+				</div>
+			</div>
+		</div>
+		<p>From the timing diagram, Q0 changes immediately at the rising edge of the clock, Q1 changes at the rising edge of Q0, and the same pattern continues for Q2 and Q3. This step-by-step change creates a ripple effect through the flip-flops, which is why it is called a ripple counter or serial counter. A ripple counter is a cascade of flip-flops where the output of one flip-flop acts as the clock input for the next.</p>
+	</div>
+
+	<div class="classifications-wrapper">
+		<h2 class="heading">Synchronous Counter Trade-Offs:</h2>
+		<div class="classification-card-wrapper">
+			<div class="classification-card">
+				<h3 class="class-card-title">Advantages</h3>
+				<ul class="class-card-body-text">
+					<li><strong>Faster Operation:</strong> All flip-flops trigger simultaneously for quicker response.</li>
+					<li><strong>Precise Timing:</strong> Synchronized operation reduces timing errors.</li>
+					<li><strong>Low Propagation Delay:</strong> No ripple effect between flip-flops.</li>
+					<li><strong>High Reliability:</strong> Stable and error-resistant performance.</li>
+					<li><strong>Ideal for High-Speed Use:</strong> Suitable for fast timers and processors.</li>
+					<li><strong>Simplified Control:</strong> Single clock source makes timing easier to manage.</li>
+				</ul>
+			</div>
+			<div class="classification-card">
+				<h3 class="class-card-title">Disadvantages</h3>
+				<ul class="class-card-body-text">
+					<li><strong>Complex Design:</strong> Requires additional control logic and synchronization circuits.</li>
+					<li><strong>Higher Power Consumption:</strong> All flip-flops switching simultaneously increases power usage.</li>
+					<li><strong>More Components Needed:</strong> Needs extra hardware like clock drivers and buffers.</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	
+</section>
+{% endblock %}

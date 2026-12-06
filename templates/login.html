@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Log In | Sequential Circuit</title>
+	<link rel="stylesheet" href="/static/css/sign-up.css">
+	<link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body>
+	<main class="auth-layout">
+		<!-- Left Brand & Visual Panel (inspired by topic.html hero_section) -->
+		<section class="auth-hero">
+			<div class="auth-brand">
+				<img src="/static/images/acts-logo.png" alt="ACTS Logo" class="acts-logo">
+				<span class="brand-tag">Sequential Logic Circuit</span>
+			</div>
+
+			<div class="hero-copy">
+				<h1 class="hero_title">Welcome Back</h1>
+				<p class="hero_subtitle">Continue exploring Asynchronous &amp; Synchronous Counters, Timing Diagrams, and Logic Quizzes.</p>
+			</div>
+
+			<ul class="hero-highlights">
+				<li>Resume your Sequential Logic Quiz sessions</li>
+				<li>Access saved circuit &amp; timing diagram notes</li>
+				<li>Review ripple vs. parallel counter comparisons</li>
+			</ul>
+
+			<a href="/topic " class="back-home-link">&larr; Back to Sequential Logic Circuit</a>
+		</section>
+
+		<!-- Right Login Form Panel -->
+		<section class="auth-form-panel">
+			<div class="auth-card">
+				<div class="auth-card-header">
+					<h2>Log In</h2>
+					<p>Sign in with your GSFE email or TUPC ID and password.</p>
+				</div>
+
+				<form class="signup-form login-form" action="#" method="post">
+					<div class="form-group">
+						<label for="login-identifier">GSFE Email or TUPC ID</label>
+						<input type="text" id="login-identifier" name="identifier" placeholder="student@gsfe.tup.edu.ph or TUPC-XX-XXXX" required>
+					</div>
+
+					<div class="form-group">
+						<div class="label-row">
+							<label for="login-password">Password</label>
+							<a href="#forgot-password" class="forgot-link">Forgot password?</a>
+						</div>
+						<input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+					</div>
+
+					<label class="checkbox-label">
+						<input type="checkbox" name="remember_me">
+						<span>Keep me signed in on this device.</span>
+					</label>
+
+					<button type="submit" class="submit-btn">Log In</button>
+				</form>
+
+				<p class="auth-switch">
+					Don&apos;t have an account? <a href="sign-up.html">Sign up</a>
+				</p>
+			</div>
+		</section>
+	</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css')}}">
+	
+	
+	<title>{% block title %}Default{% endblock %}</title>
+</head>
+<body>
+	<div id="top"></div>
+	<header>
+		<nav class="navigation_bar">
+			<div class="left-nav">
+				<img src="{{ url_for('static', filename='images/acts-logo.png')}}" alt="acts logo" class="acts-logo">
+				<div class="left-nav-items">
+					<a href="/topic" class="left-nav-home left-nav-item">Home</a>
+					<div class="nav-dropdown">
+						<button class="dropdown-button left-nav-item">Topics</button>
+						<div class="dropdown-menu">
+							<ul class="dropdown-list">
+								<li id="asynch"><a href="/sub-topic-1"class="dropdown-item" >Asynchronous Counter</a></li>
+								<li  id="synch"><a href="/sub-topic-2"class="dropdown-item">Synchronous Counter</a></li>
+							</ul>
+						</div>
+					</div>
+					<a href="" class="left-nav-item">Quiz</a>
+				</div>
+			</div>
+			<div class="right-nav">
+				<!-- <button class="theme-toggle-button"></button> -->
+				<a href="/dashboard" class="user">Account</a>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		{% block hero_section %}
+		{% endblock %}
+		<a href="#top" class="back-to-top-button"></a>
+
+		{% block main_content %}
+		{% endblock %}
+	</main>
+
+	<footer>
+		<a href="https://www.geeksforgeeks.org/digital-logic/counters-in-digital-logic/" target="_blank" rel="noopener noreferrer">Counters in Digital Logic</a>
+		<a href="https://www.geeksforgeeks.org/digital-logic/differences-between-synchronous-and-asynchronous-counter/" target="_blank" rel="noopener noreferrer">Differences Between Asynchronous and Synchronous Counters</a>
+		<p>Images</p>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/counters-in-digital-logic.png" target="_blank" rel="noopener noreferrer">Asynchronous Counter Ciruit Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/counters-in-digital-logic.png" target="_blank" rel="noopener noreferrer">Asynchronous Counter Timing Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/20260114152300612851/Synchronous-counter-circuit.png" target="_blank" rel="noopener noreferrer">Synchronous Counter Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/20260114152402326670/Timing-diagram-synchronous-counter.png" target="_blank" rel="noopener noreferrer">Synchronous Counter Timing Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/20260114152846486537/decade-counter-circuit-diagram.png" target="_blank" rel="noopener noreferrer">Decade Counter Circuit Diagram</a>
+		<a href="https://www.flaticon.com/free-icons/chip" title="chip icons">Chip icons created by Magnific - Flaticon</a>
+		<a href="https://www.flaticon.com/free-icons/timer" title="timer icons">Timer icons created by Muhammad Ali - Flaticon</a>
+		<a href="https://www.flaticon.com/free-icons/pulse" title="pulse icons">Pulse icons created by meaicon - Flaticon</a>
+		<a href="https://www.flaticon.com/free-icons/down-chevron" title="down-chevron icons">Down-chevron icons created by See Icons - Flaticon</a>
+	</footer>
+
+	<script src="{{ url_for('static', filename='js/script.js')}}">
+	</script>
+</body>
+</html>
