@@ -1,50 +1,202 @@
 {% extends 'base.html' %}
-{% block title%}Synchronous Counter | Sequential Circuit{% endblock%}
+{% block title %}Synchronous Counter | Counters{% endblock %}
+
 {% block hero_section %}
-<section class="hero_section">
+<section class="hero_section" style="--hero-image: url('{{ url_for('static', filename='images/hero-section-bg-2.jpg') }}')">
 	<h1 class="hero_title">Synchronous Counter</h1>
+	<h2 class="hero_subtitle">Parallel Counter &amp; Global Clock Synchronization</h2>
 </section>
 {% endblock %}
+
 {% block main_content %}
-<section class="content">
-	<p>Unlike an asynchronous counter, a Synchronous Counter is a counter where it uses a single global clock that drives all flip-flops simultaneously, so all outputs change in parallel. Its main advantage is that it can operate at higher frequencies because it does not suffer from cumulative delay, as the same clock is applied to every flip-flop. Hence, it is also called a parallel counter.</p>
+<div class="content">
 
-	<ul>
-		<li>A universal clock controls all flip-flops at once.</li>
-		<li>All flip-flops change state together for precise timing.</li>
-	</ul>
+	<section class="block">
+		<p>Unlike an asynchronous counter, a <i>Synchronous Counter</i> uses a single global clock that drives all flip-flops simultaneously, so all outputs change in parallel. Its main advantage is that it can operate at higher frequencies because it does not suffer from cumulative delay, as the same clock is applied to every flip-flop. Hence, it is also called a <i>parallel counter</i>.</p>
+		<ul class="pill-list">
+			<li class="pill-item">A universal clock controls all flip-flops at once.</li>
+			<li class="pill-item">All flip-flops change state together for precise timing.</li>
+		</ul>
+		<p class="key-idea"><strong>Key idea:</strong> the inputs can change at any time, but the circuit only looks at them on the clock edge.</p>
+	</section>
 
-	<div class="image_content">
-		<img src="" alt="synchronous counter circuit diagram">
-		<img src="" alt="synchronous counter timing diagram">
-	</div>
+	<section class="block" id="clock-signal">
+		<div class="split">
+			<div class="block">
+				<h2>The Clock Signal</h2>
+				<p>The clock is a repeating square wave that alternates between 0 and 1.</p>
+			</div>
+			<ul>
+				<li><strong>Rising (positive) edge:</strong> the clock goes from 0 to 1.</li>
+				<li><strong>Falling (negative) edge:</strong> the clock goes from 1 to 0.</li>
+				<li><strong>Edge-triggered:</strong> a flip-flop samples its inputs at only one of these edges.</li>
+				<li><strong>Period (T):</strong> the time of one full cycle.</li>
+				<li><strong>Frequency (f):</strong> <code>f = 1 / T</code></li>
+			</ul>
+		</div>
+	</section>
 
-	<p>From the timing diagram, Q0 changes immediately at the rising edge of the clock, Q1 changes at the rising edge of Q0, and the same pattern continues for Q2 and Q3. This step-by-step change creates a ripple effect through the flip-flops, which is why it is called a ripple counter or serial counter. A ripple counter is a cascade of flip-flops where the output of one flip-flop acts as the clock input for the next.</p>
+	<section class="block">
+		<div class="split">
+			<figure class="diagram">
+				<div class="diagram-card">
+					<img src="{{ url_for('static', filename='images/synchronous-counter-circuit-diagram.png') }}" alt="Synchronous counter circuit diagram">
+				</div>
+				<figcaption>Circuit Diagram</figcaption>
+			</figure>
+			<figure class="diagram">
+				<div class="diagram-card">
+					<img src="{{ url_for('static', filename='images/synchronous-counter-timing-diagram.png') }}" alt="Synchronous counter timing diagram">
+				</div>
+				<figcaption>Timing Diagram</figcaption>
+			</figure>
+		</div>
+		<p>From the timing diagram, every output changes on the same clock edge. Q0 toggles on every clock pulse, and each higher bit toggles only when all the lower bits are 1. Because all flip-flops share the clock, there is no ripple, so delays do not add up.</p>
+	</section>
 
-</section>
+	<section class="block" id="three-bit-counter">
+		<h2>Example: 3-bit Synchronous (Parallel) Circuit</h2>
+		<p>In a synchronous counter, every flip-flop receives the same clock, so all output bits change at the same time with no ripple. Logic gates decide whether each stage toggles. With T flip-flops (Q<sub>2</sub> Q<sub>1</sub> Q<sub>0</sub>, where Q<sub>0</sub> is the least significant bit):</p>
 
-<section class="content advantages_section">
-	<h1 class="section_title">Advantages of Synchronous Counters:</h1>
+		<div class="split diagram-wide">
+			<div class="block">
+				<h3>Toggle inputs of the 3-bit synchronous counter</h3>
+				<div class="table-scroll">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th scope="col">Flip Flop</th>
+								<th scope="col">Toggle Input</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><th scope="row">FF0</th><td>T<sub>0</sub> = 1</td></tr>
+							<tr><th scope="row">FF1</th><td>T<sub>1</sub> = Q<sub>0</sub></td></tr>
+							<tr><th scope="row">FF2</th><td>T<sub>2</sub> = Q<sub>1</sub> ∧ Q<sub>0</sub></td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<figure class="diagram">
+				<div class="diagram-card">
+					<img src="{{ url_for('static', filename='images/sync_counter_3bit.png') }}"
+						 alt="3-bit synchronous up counter: three T flip-flops sharing one clock, with an AND gate feeding the third">
+				</div>
+				<figcaption>A 3-bit up synchronous counter. All flip-flops share the same clock.</figcaption>
+			</figure>
+		</div>
 
-	<ul>
-		<li>Faster Operation: All flip-flops trigger simultaneously for quicker response.</li>
-		<li>Precise Timing: Synchronized operation reduces timing errors.</li>
-		<li>Low Propagation Delay: No ripple effect between flip-flops.</li>
-		<li>High Reliability: Stable and error-resistant performance.</li>
-		<li>Ideal for High-Speed Use: Suitable for fast timers and processors.</li>
-		<li>Simplified Control: Single clock source makes timing easier to manage.</li>
-	</ul>
+		<div class="table-scroll narrow">
+			<table class="data-table count-table">
+				<thead>
+					<tr>
+						<th scope="col">Clock pulse</th>
+						<th scope="col">Q<sub>2</sub></th>
+						<th scope="col">Q<sub>1</sub></th>
+						<th scope="col">Q<sub>0</sub></th>
+						<th scope="col">Decimal</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+					<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+					<tr><td>2</td><td>0</td><td>1</td><td>0</td><td>2</td></tr>
+					<tr><td>3</td><td>0</td><td>1</td><td>1</td><td>3</td></tr>
+					<tr><td>4</td><td>1</td><td>0</td><td>0</td><td>4</td></tr>
+					<tr><td>5</td><td>1</td><td>0</td><td>1</td><td>5</td></tr>
+					<tr><td>6</td><td>1</td><td>1</td><td>0</td><td>6</td></tr>
+					<tr><td>7</td><td>1</td><td>1</td><td>1</td><td>7</td></tr>
+					<tr class="repeat"><td>8</td><td>0</td><td>0</td><td>0</td><td>0 (repeats)</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="caption">A 3-bit counter has 2<sup>3</sup> = 8 states, so it is called a MOD-8 counter.</p>
+	</section>
 
-</section>
+	<!-- Wireframe: how a synchronous counter decides when to toggle -->
+	<section class="block" id="toggle-rule">
+		<h2>How a Synchronous Counter Decides When to Toggle</h2>
+		<p>An asynchronous counter toggles a bit when the bit before it falls from 1 to 0. A synchronous counter cannot do that, because that would create a ripple. It uses a different pattern in the binary count instead:</p>
+		<div class="rule-grid">
+			<div class="rule">
+				<strong>Counting up</strong>
+				A bit is ready to toggle only when all lower bits are 1. For example, <code>0111</code> becomes <code>1000</code>.
+			</div>
+			<div class="rule">
+				<strong>Counting down</strong>
+				A bit is ready to toggle only when all lower bits are 0. For example, <code>1000</code> becomes <code>0111</code>.
+			</div>
+		</div>
+		<p>With JK flip-flops, "ready to toggle" means <code>J = K = 1</code>. The first (least significant) flip-flop has <code>J = K = 1</code> all the time. Each higher flip-flop gets its J and K inputs from an AND gate that checks the lower bits. When the gate output is 0, the flip-flop is in hold mode and keeps its state.</p>
+	</section>
 
-<section class="content disadvantages_section">
-	<h1 class="section_title">Disadvantages of Synchronous Counters:</h1>
+	<section class="block" id="down-counter">
+		<h2>Synchronous Down Counter</h2>
+		<div class="split diagram-wide">
+			<p>To count down, use the Q' outputs (which are 1 whenever Q is 0) to feed the AND gates.</p>
+			<figure class="diagram">
+				<div class="diagram-card">
+					<img src="{{ url_for('static', filename='images/sync_counter_down_3bit.png') }}"
+						 alt="3-bit synchronous down counter: three JK flip-flops sharing one clock, with the Q' outputs feeding the AND gates">
+				</div>
+				<figcaption>A 3-bit down synchronous counter.</figcaption>
+			</figure>
+		</div>
+	</section>
 
-	<ul>
-		<li>Complex Design: Requires additional control logic and synchronization circuits.</li>
-		<li>Higher Power Consumption: All flip-flops switching simultaneously increases power usage.</li>
-		<li>More Components Needed: Needs extra hardware like clock drivers and buffers.</li>
-	</ul>
+	<section class="block" id="up-down-counter">
+		<h2>Up/Down Counter</h2>
+		<p>A counter can have an up/down control input. Two sets of AND gates detect the "up" and "down" patterns, and OR gates combine them into the J and K inputs. The control line enables only one of the two sets at a time.</p>
+	</section>
 
-</section>
+	<!-- Teammate's trade-offs -->
+	<section class="classifications-wrapper">
+		<h2 class="heading">Synchronous Counter Trade-Offs:</h2>
+		<div class="classification-card-wrapper">
+			<div class="classification-card">
+				<h3 class="class-card-title">Advantages</h3>
+				<ul class="class-card-body-text">
+					<li><strong>Faster Operation:</strong> All flip-flops trigger simultaneously for quicker response.</li>
+					<li><strong>Precise Timing:</strong> Synchronized operation reduces timing errors.</li>
+					<li><strong>Low Propagation Delay:</strong> No ripple effect between flip-flops.</li>
+					<li><strong>High Reliability:</strong> Stable and error-resistant performance.</li>
+					<li><strong>Ideal for High-Speed Use:</strong> Suitable for fast timers and processors.</li>
+					<li><strong>Simplified Control:</strong> Single clock source makes timing easier to manage.</li>
+				</ul>
+			</div>
+			<div class="classification-card">
+				<h3 class="class-card-title">Disadvantages</h3>
+				<ul class="class-card-body-text">
+					<li><strong>Complex Design:</strong> Requires additional control logic and synchronization circuits.</li>
+					<li><strong>Higher Power Consumption:</strong> All flip-flops switching simultaneously increases power usage.</li>
+					<li><strong>More Components Needed:</strong> Needs extra hardware like clock drivers and buffers.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<!-- Wireframe: applications and key takeaways -->
+	<section class="block" id="applications">
+		<h2>Applications</h2>
+		<ul>
+			<li>Registers (store multi-bit data)</li>
+			<li>Shift registers (serial-in, parallel-out)</li>
+			<li>Counters (up, down, ring, Johnson)</li>
+			<li>FSMs (vending machine, traffic lights, sequence detectors)</li>
+			<li>CPU internals (program counter, pipelines)</li>
+		</ul>
+	</section>
+
+	<section class="block takeaways" id="sync-takeaways">
+		<h2>Key Takeaways</h2>
+		<ul>
+			<li>Synchronous circuits change state only on a clock edge.</li>
+			<li>All flip-flops share one common clock.</li>
+			<li>A synchronous up counter toggles a bit when all lower bits are 1; a down counter when all lower bits are 0.</li>
+			<li>They are easier to design and more reliable than asynchronous circuits.</li>
+			<li>Counters, registers, and FSMs are the classic examples.</li>
+		</ul>
+	</section>
+
+</div>
 {% endblock %}

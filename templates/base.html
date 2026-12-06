@@ -3,52 +3,60 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css')}}">
-	
-	
-	<title>{% block title %}Default{% endblock %}</title>
+	<title>{% block title %}Sequential Circuits{% endblock %}</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/Main.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+	{% block head_extra %}{% endblock %}
+	<script src="{{ url_for('static', filename='js/java.js') }}" defer></script>
 </head>
 <body>
 	<div id="top"></div>
-	<header>
-		<nav class="navigation_bar">
-			<div class="left-nav">
-				<img src="{{ url_for('static', filename='images/acts-logo.png')}}" alt="acts logo" class="acts-logo">
-				<div class="left-nav-items">
-					<a href="/topic" class="left-nav-home left-nav-item">Home</a>
-					<div class="nav-dropdown">
-						<button class="dropdown-button left-nav-item">Topics</button>
-						<div class="dropdown-menu">
-							<ul class="dropdown-list">
-								<li id="asynch"><a href="/sub-topic-1"class="dropdown-item" >Asynchronous Counter</a></li>
-								<li  id="synch"><a href="/sub-topic-2"class="dropdown-item">Synchronous Counter</a></li>
-							</ul>
-						</div>
-					</div>
-					<a href="" class="left-nav-item">Quiz</a>
-				</div>
-			</div>
-			<div class="right-nav">
-				<!-- <button class="theme-toggle-button"></button> -->
-				<a href="/dashboard" class="user">Account</a>
-			</div>
+
+	<header class="smart-nav">
+		{# One line per dropdown entry: (label, link). Add a topic by adding a line. #}
+		{% set topics = [
+			('Sequential Logic Circuit', url_for('views.sequential_circuit')),
+			('Asynchronous Counter', url_for('views.sub_topic', number=1)),
+			('Synchronous Counter', url_for('views.sub_topic', number=2)),
+		] %}
+		<nav class="nav-bar">
+			<ul class="nav-left">
+				<li><a href="{{ url_for('views.index') }}" aria-label="Front page"><img src="{{ url_for('static', filename='images/acts-logo.png') }}" alt="ACTS logo" class="nav-logo"></a></li>
+				<li><a href="{{ url_for('views.sequential_circuit') }}"{% if request.path == url_for('views.sequential_circuit') %} aria-current="page"{% endif %}>Home</a></li>
+
+				<li class="dropdown">
+					<button class="dropdown-toggle" type="button"
+							aria-haspopup="true" aria-expanded="false" aria-controls="topics-menu">
+						Topics <span class="caret" aria-hidden="true"></span>
+					</button>
+					<ul class="dropdown-menu" id="topics-menu">
+						{% for label, url in topics %}
+						<li><a href="{{ url }}"{% if request.path == url %} aria-current="page"{% endif %}>{{ label }}</a></li>
+						{% endfor %}
+					</ul>
+				</li>
+
+				<li><a href="#">Quiz</a></li>
+			</ul>
+
+			<ul class="nav-right">
+				<li><a href="/dashboard">Account</a></li>
+			</ul>
 		</nav>
 	</header>
 
 	<main>
-		{% block hero_section %}
-		{% endblock %}
-		<a href="#top" class="back-to-top-button"></a>
+		{% block hero_section %}{% endblock %}
+		<a href="#top" class="back-to-top-button" aria-label="Back to top"></a>
 
-		{% block main_content %}
-		{% endblock %}
+		{% block main_content %}{% endblock %}
 	</main>
 
-	<footer>
+	<footer class="site-footer">
 		<a href="https://www.geeksforgeeks.org/digital-logic/counters-in-digital-logic/" target="_blank" rel="noopener noreferrer">Counters in Digital Logic</a>
 		<a href="https://www.geeksforgeeks.org/digital-logic/differences-between-synchronous-and-asynchronous-counter/" target="_blank" rel="noopener noreferrer">Differences Between Asynchronous and Synchronous Counters</a>
 		<p>Images</p>
-		<a href="https://media.geeksforgeeks.org/wp-content/uploads/counters-in-digital-logic.png" target="_blank" rel="noopener noreferrer">Asynchronous Counter Ciruit Diagram</a>
+		<a href="https://media.geeksforgeeks.org/wp-content/uploads/counters-in-digital-logic.png" target="_blank" rel="noopener noreferrer">Asynchronous Counter Circuit Diagram</a>
 		<a href="https://media.geeksforgeeks.org/wp-content/uploads/counters-in-digital-logic.png" target="_blank" rel="noopener noreferrer">Asynchronous Counter Timing Diagram</a>
 		<a href="https://media.geeksforgeeks.org/wp-content/uploads/20260114152300612851/Synchronous-counter-circuit.png" target="_blank" rel="noopener noreferrer">Synchronous Counter Diagram</a>
 		<a href="https://media.geeksforgeeks.org/wp-content/uploads/20260114152402326670/Timing-diagram-synchronous-counter.png" target="_blank" rel="noopener noreferrer">Synchronous Counter Timing Diagram</a>
@@ -58,8 +66,5 @@
 		<a href="https://www.flaticon.com/free-icons/pulse" title="pulse icons">Pulse icons created by meaicon - Flaticon</a>
 		<a href="https://www.flaticon.com/free-icons/down-chevron" title="down-chevron icons">Down-chevron icons created by See Icons - Flaticon</a>
 	</footer>
-
-	<script src="{{ url_for('static', filename='js/script.js')}}">
-	</script>
 </body>
 </html>
