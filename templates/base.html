@@ -41,7 +41,7 @@
 			<ul class="nav-right">
 				<li>
 					<a href="{{ url_for('views.dashboard') }}"{% if request.path == url_for('views.dashboard') %} aria-current="page"{% endif %}>
-						{{ session['user']['fname'] if session.get('user') and session['user'].get('fname') else 'Account' }}
+						{{ session['user']['fname'] if session.get('user') and session['user'].get('fname') else session['user']['name'] if session.get('user') and session['user'].get('name') else 'Guest' }}
 					</a>
 				</li>
 			</ul>

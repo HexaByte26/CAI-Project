@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="100%" height="auto" role="img" aria-labelledby="async-3bit-title async-3bit-desc">
+  <title id="async-3bit-title">3-Bit Asynchronous (Ripple) Counter</title>
+  <desc id="async-3bit-desc">Three negative-edge-triggered T flip-flops (FF0, FF1, FF2) with T inputs tied to Logic 1. External CLK drives FF0, Q0 drives FF1 clock input, and Q1 drives FF2 clock input, producing outputs Q0 (CLK/2), Q1 (CLK/4), and Q2 (CLK/8).</desc>
+
+  <style>
+    .bg { fill: #f1f4f2; }
+    .wire { fill: none; stroke: #1e293b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .clk-wire { fill: none; stroke: #15803d; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .high-wire { fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ff-box { fill: #ffffff; stroke: #0f172a; stroke-width: 2.4; rx: 8; }
+    .bubble { fill: #ffffff; stroke: #0f172a; stroke-width: 2; }
+    .junction { fill: #1e293b; }
+    .high-junction { fill: #0f766e; }
+    .out-dot { fill: #15803d; stroke: #0f172a; stroke-width: 1.5; }
+    .label-title { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .label-pin { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .label-out { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #15803d; }
+    .label-freq { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #475569; }
+    .label-clk { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #15803d; }
+    .label-high { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0f766e; }
+    .label-note { font-family: 'Montserrat', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #475569; text-anchor: middle; }
+  </style>
+
+  
+  <rect class="bg" width="820" height="350" rx="10" />
+
+  
+  <text x="58" y="46" class="label-high" text-anchor="middle">Logic 1</text>
+  <line x1="94" y1="42" x2="616" y2="42" class="high-wire" />
+  <circle cx="94" cy="42" r="3.8" class="high-junction" />
+
+  
+  <text x="48" y="182" class="label-clk" text-anchor="middle">CLK</text>
+  <polyline points="26,198 36,198 36,189 48,189 48,198 58,198 58,189 70,189" class="clk-wire" />
+  <line x1="76" y1="178" x2="156" y2="178" class="clk-wire" />
+
+  
+  <circle cx="136" cy="42" r="3.8" class="high-junction" />
+  <polyline points="136,42 136,123 165,123" class="high-wire" />
+
+  <rect x="165" y="93" width="114" height="150" class="ff-box" />
+  <text x="222" y="118" class="label-title">FF0</text>
+  <text x="222" y="231" class="label-note">(LSB)</text>
+  <text x="175" y="128" class="label-pin">T<tspan dy="3" font-size="10">0</tspan></text>
+  <circle cx="160.5" cy="178" r="4.5" class="bubble" />
+  <polyline points="165,171 176,178 165,185" class="wire" />
+  <text x="181" y="183" class="label-pin">CLK</text>
+  <text x="251" y="128" class="label-pin">Q<tspan dy="3" font-size="10">0</tspan></text>
+
+  
+  <line x1="279" y1="123" x2="322" y2="123" class="wire" />
+  <circle cx="322" cy="123" r="4" class="junction" />
+  <line x1="322" y1="123" x2="322" y2="68" class="wire" />
+  <circle cx="322" cy="68" r="4.2" class="out-dot" />
+  <text x="322" y="53" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">0</tspan></text>
+  <text x="322" y="34" class="label-freq" text-anchor="middle">(CLK/2)</text>
+  <polyline points="322,123 322,178 396,178" class="wire" />
+
+  
+  <circle cx="376" cy="42" r="3.8" class="high-junction" />
+  <polyline points="376,42 376,123 405,123" class="high-wire" />
+
+  <rect x="405" y="93" width="114" height="150" class="ff-box" />
+  <text x="462" y="118" class="label-title">FF1</text>
+  <text x="415" y="128" class="label-pin">T<tspan dy="3" font-size="10">1</tspan></text>
+  <circle cx="400.5" cy="178" r="4.5" class="bubble" />
+  <polyline points="405,171 416,178 405,185" class="wire" />
+  <text x="421" y="183" class="label-pin">CLK</text>
+  <text x="491" y="128" class="label-pin">Q<tspan dy="3" font-size="10">1</tspan></text>
+
+  
+  <line x1="519" y1="123" x2="562" y2="123" class="wire" />
+  <circle cx="562" cy="123" r="4" class="junction" />
+  <line x1="562" y1="123" x2="562" y2="68" class="wire" />
+  <circle cx="562" cy="68" r="4.2" class="out-dot" />
+  <text x="562" y="53" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">1</tspan></text>
+  <text x="562" y="34" class="label-freq" text-anchor="middle">(CLK/4)</text>
+  <polyline points="562,123 562,178 636,178" class="wire" />
+
+  
+  <circle cx="616" cy="42" r="3.8" class="high-junction" />
+  <polyline points="616,42 616,123 645,123" class="high-wire" />
+
+  <rect x="645" y="93" width="114" height="150" class="ff-box" />
+  <text x="702" y="118" class="label-title">FF2</text>
+  <text x="702" y="231" class="label-note">(MSB)</text>
+  <text x="655" y="128" class="label-pin">T<tspan dy="3" font-size="10">2</tspan></text>
+  <circle cx="640.5" cy="178" r="4.5" class="bubble" />
+  <polyline points="645,171 656,178 645,185" class="wire" />
+  <text x="661" y="183" class="label-pin">CLK</text>
+  <text x="731" y="128" class="label-pin">Q<tspan dy="3" font-size="10">2</tspan></text>
+
+  
+  <polyline points="759,123 790,123 790,68" class="wire" />
+  <circle cx="790" cy="68" r="4.2" class="out-dot" />
+  <text x="790" y="53" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">2</tspan></text>
+  <text x="790" y="34" class="label-freq" text-anchor="middle">(CLK/8)</text>
+
+  
+  <text x="410" y="305" class="label-note">T0 = T1 = T2 = 1 · CLK clocks FF0, Q0 clocks FF1, and Q1 clocks FF2 on falling edges (MOD-8)</text>
+</svg>

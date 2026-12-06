@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="100%" height="auto" role="img" aria-labelledby="async-jk-title async-jk-desc">
+  <title id="async-jk-title">Four JK Flip-Flops in Toggle Mode</title>
+  <desc id="async-jk-desc">Four negative-edge-triggered JK flip-flops (FF0 to FF3) with all J and K inputs tied to Logic 1 (VDD) to place each stage in toggle mode. Clock inputs are shown unconnected before ripple cascading.</desc>
+
+  <style>
+    .bg { fill: #f1f4f2; }
+    .wire { fill: none; stroke: #1e293b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .high-wire { fill: none; stroke: #0f766e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .unconn-wire { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 4 3; stroke-linecap: round; }
+    .ff-box { fill: #ffffff; stroke: #0f172a; stroke-width: 2.4; rx: 8; }
+    .bubble { fill: #ffffff; stroke: #0f172a; stroke-width: 2; }
+    .high-junction { fill: #0f766e; }
+    .out-dot { fill: #15803d; stroke: #0f172a; stroke-width: 1.5; }
+    .label-title { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .label-pin { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .label-out { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #15803d; }
+    .label-high { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0f766e; }
+    .label-note { font-family: 'Montserrat', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #475569; text-anchor: middle; }
+  </style>
+
+  
+  <rect class="bg" width="920" height="340" rx="10" />
+
+  
+  <text x="58" y="47" class="label-high" text-anchor="middle">VDD (1)</text>
+  <line x1="94" y1="43" x2="735" y2="43" class="high-wire" />
+  <circle cx="94" cy="43" r="3.8" class="high-junction" />
+
+  
+  
+  <circle cx="118" cy="43" r="3.8" class="high-junction" />
+  <polyline points="118,43 118,225 140,225" class="high-wire" />
+  <circle cx="118" cy="115" r="3.8" class="high-junction" />
+  <line x1="118" y1="115" x2="140" y2="115" class="high-wire" />
+  
+  <line x1="114" y1="170" x2="131" y2="170" class="unconn-wire" />
+
+  <rect x="140" y="85" width="112" height="170" class="ff-box" />
+  <text x="196" y="110" class="label-title">FF0</text>
+  <text x="196" y="243" class="label-note">(LSB)</text>
+  <text x="150" y="120" class="label-pin">J<tspan dy="3" font-size="10">0</tspan></text>
+  <circle cx="135.5" cy="170" r="4.5" class="bubble" />
+  <polyline points="140,163 151,170 140,177" class="wire" />
+  <text x="156" y="175" class="label-pin">CLK</text>
+  <text x="150" y="230" class="label-pin">K<tspan dy="3" font-size="10">0</tspan></text>
+  <text x="224" y="120" class="label-pin">Q<tspan dy="3" font-size="10">0</tspan></text>
+  
+  <line x1="252" y1="115" x2="278" y2="115" class="wire" />
+  <circle cx="278" cy="115" r="4.2" class="out-dot" />
+  <text x="278" y="100" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">0</tspan></text>
+
+  
+  
+  <circle cx="323" cy="43" r="3.8" class="high-junction" />
+  <polyline points="323,43 323,225 345,225" class="high-wire" />
+  <circle cx="323" cy="115" r="3.8" class="high-junction" />
+  <line x1="323" y1="115" x2="345" y2="115" class="high-wire" />
+  
+  <line x1="319" y1="170" x2="336" y2="170" class="unconn-wire" />
+
+  <rect x="345" y="85" width="112" height="170" class="ff-box" />
+  <text x="401" y="110" class="label-title">FF1</text>
+  <text x="355" y="120" class="label-pin">J<tspan dy="3" font-size="10">1</tspan></text>
+  <circle cx="340.5" cy="170" r="4.5" class="bubble" />
+  <polyline points="345,163 356,170 345,177" class="wire" />
+  <text x="361" y="175" class="label-pin">CLK</text>
+  <text x="355" y="230" class="label-pin">K<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="429" y="120" class="label-pin">Q<tspan dy="3" font-size="10">1</tspan></text>
+  
+  <line x1="457" y1="115" x2="483" y2="115" class="wire" />
+  <circle cx="483" cy="115" r="4.2" class="out-dot" />
+  <text x="483" y="100" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">1</tspan></text>
+
+  
+  
+  <circle cx="528" cy="43" r="3.8" class="high-junction" />
+  <polyline points="528,43 528,225 550,225" class="high-wire" />
+  <circle cx="528" cy="115" r="3.8" class="high-junction" />
+  <line x1="528" y1="115" x2="550" y2="115" class="high-wire" />
+  
+  <line x1="524" y1="170" x2="541" y2="170" class="unconn-wire" />
+
+  <rect x="550" y="85" width="112" height="170" class="ff-box" />
+  <text x="606" y="110" class="label-title">FF2</text>
+  <text x="560" y="120" class="label-pin">J<tspan dy="3" font-size="10">2</tspan></text>
+  <circle cx="545.5" cy="170" r="4.5" class="bubble" />
+  <polyline points="550,163 561,170 550,177" class="wire" />
+  <text x="566" y="175" class="label-pin">CLK</text>
+  <text x="560" y="230" class="label-pin">K<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="634" y="120" class="label-pin">Q<tspan dy="3" font-size="10">2</tspan></text>
+  
+  <line x1="662" y1="115" x2="688" y2="115" class="wire" />
+  <circle cx="688" cy="115" r="4.2" class="out-dot" />
+  <text x="688" y="100" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">2</tspan></text>
+
+  
+  
+  <circle cx="735" cy="43" r="3.8" class="high-junction" />
+  <polyline points="735,43 735,225 757,225" class="high-wire" />
+  <circle cx="735" cy="115" r="3.8" class="high-junction" />
+  <line x1="735" y1="115" x2="757" y2="115" class="high-wire" />
+  
+  <line x1="731" y1="170" x2="748" y2="170" class="unconn-wire" />
+
+  <rect x="757" y="85" width="112" height="170" class="ff-box" />
+  <text x="813" y="110" class="label-title">FF3</text>
+  <text x="813" y="243" class="label-note">(MSB)</text>
+  <text x="767" y="120" class="label-pin">J<tspan dy="3" font-size="10">3</tspan></text>
+  <circle cx="752.5" cy="170" r="4.5" class="bubble" />
+  <polyline points="757,163 768,170 757,177" class="wire" />
+  <text x="773" y="175" class="label-pin">CLK</text>
+  <text x="767" y="230" class="label-pin">K<tspan dy="3" font-size="10">3</tspan></text>
+  <text x="841" y="120" class="label-pin">Q<tspan dy="3" font-size="10">3</tspan></text>
+  
+  <line x1="869" y1="115" x2="894" y2="115" class="wire" />
+  <circle cx="894" cy="115" r="4.2" class="out-dot" />
+  <text x="894" y="100" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">3</tspan></text>
+
+  
+  <text x="460" y="305" class="label-note">All J and K inputs tied to VDD (J = K = 1, toggle mode) · Clock connections between stages not yet wired</text>
+</svg>

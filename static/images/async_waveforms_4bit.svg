@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="100%" height="auto" role="img" aria-labelledby="async-waveforms-title async-waveforms-desc">
+  <title id="async-waveforms-title">Output Waveforms of a Four-Bit Asynchronous Up Counter</title>
+  <desc id="async-waveforms-desc">Timing diagram showing 16 clock pulses and outputs Q0, Q1, Q2, and Q3 toggling on falling edges to count from 0000 (0) up to 1111 (15) before wrapping back to 0000.</desc>
+
+  <style>
+    .bg { fill: #f1f4f2; }
+    .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+    .grid-line { stroke: #cbd5e1; stroke-width: 1.1; stroke-dasharray: 4 4; }
+    .axis-line { stroke: #94a3b8; stroke-width: 1.2; }
+    .clk-wave { fill: none; stroke: #15803d; stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; }
+    .q-wave { fill: none; stroke: #0f172a; stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; }
+    .q3-wave { fill: none; stroke: #0f766e; stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; }
+    .edge-arrow { fill: #15803d; }
+    .label-signal { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .label-clk { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #15803d; }
+    .label-sub { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #64748b; }
+    .label-count { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #1e293b; text-anchor: middle; }
+    .label-bin { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 10px; font-weight: 600; fill: #475569; text-anchor: middle; }
+    .label-note { font-family: 'Montserrat', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #475569; text-anchor: middle; }
+  </style>
+
+  
+  <rect class="bg" width="980" height="430" rx="10" />
+  <rect x="18" y="16" width="944" height="368" class="panel" />
+
+  
+  
+  <g class="grid-line">
+    <line x1="115" y1="32" x2="115" y2="332" />
+    <line x1="165" y1="32" x2="165" y2="332" />
+    <line x1="215" y1="32" x2="215" y2="332" />
+    <line x1="265" y1="32" x2="265" y2="332" />
+    <line x1="315" y1="32" x2="315" y2="332" />
+    <line x1="365" y1="32" x2="365" y2="332" />
+    <line x1="415" y1="32" x2="415" y2="332" />
+    <line x1="465" y1="32" x2="465" y2="332" />
+    <line x1="515" y1="32" x2="515" y2="332" />
+    <line x1="565" y1="32" x2="565" y2="332" />
+    <line x1="615" y1="32" x2="615" y2="332" />
+    <line x1="665" y1="32" x2="665" y2="332" />
+    <line x1="715" y1="32" x2="715" y2="332" />
+    <line x1="765" y1="32" x2="765" y2="332" />
+    <line x1="815" y1="32" x2="815" y2="332" />
+    <line x1="865" y1="32" x2="865" y2="332" />
+    <line x1="915" y1="32" x2="915" y2="332" />
+  </g>
+
+  
+  <text x="34" y="64" class="label-clk">CLK</text>
+  <text x="34" y="79" class="label-sub">(Input)</text>
+
+  <text x="34" y="124" class="label-signal">Q<tspan dy="3" font-size="10">0</tspan></text>
+  <text x="34" y="139" class="label-sub">(LSB)</text>
+
+  <text x="34" y="184" class="label-signal">Q<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="34" y="199" class="label-sub">CLK/4</text>
+
+  <text x="34" y="244" class="label-signal">Q<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="34" y="259" class="label-sub">CLK/8</text>
+
+  <text x="34" y="304" class="label-signal">Q<tspan dy="3" font-size="10">3</tspan></text>
+  <text x="34" y="319" class="label-sub">(MSB)</text>
+
+  <text x="34" y="352" class="label-sub">State</text>
+  <text x="34" y="368" class="label-sub">Q3..Q0</text>
+
+  
+  <polyline class="clk-wave" points="
+    95,44 115,44
+    115,76 140,76 140,44 165,44
+    165,76 190,76 190,44 215,44
+    215,76 240,76 240,44 265,44
+    265,76 290,76 290,44 315,44
+    315,76 340,76 340,44 365,44
+    365,76 390,76 390,44 415,44
+    415,76 440,76 440,44 465,44
+    465,76 490,76 490,44 515,44
+    515,76 540,76 540,44 565,44
+    565,76 590,76 590,44 615,44
+    615,76 640,76 640,44 665,44
+    665,76 690,76 690,44 715,44
+    715,76 740,76 740,44 765,44
+    765,76 790,76 790,44 815,44
+    815,76 840,76 840,44 865,44
+    865,76 890,76 890,44 915,44
+    915,76 940,76
+  " />
+
+  
+  <polygon points="115,64 111,57 119,57" class="edge-arrow" />
+  <polygon points="165,64 161,57 169,57" class="edge-arrow" />
+  <polygon points="215,64 211,57 219,57" class="edge-arrow" />
+  <polygon points="265,64 261,57 269,57" class="edge-arrow" />
+
+  
+  <polyline class="q-wave" points="
+    95,136 115,136
+    115,104 165,104
+    165,136 215,136
+    215,104 265,104
+    265,136 315,136
+    315,104 365,104
+    365,136 415,136
+    415,104 465,104
+    465,136 515,136
+    515,104 565,104
+    565,136 615,136
+    615,104 665,104
+    665,136 715,136
+    715,104 765,104
+    765,136 815,136
+    815,104 865,104
+    865,136 915,136
+    915,104 940,104
+  " />
+
+  
+  <polyline class="q-wave" points="
+    95,196 165,196
+    165,164 265,164
+    265,196 365,196
+    365,164 465,164
+    465,196 565,196
+    565,164 665,164
+    665,196 765,196
+    765,164 865,164
+    865,196 940,196
+  " />
+
+  
+  <polyline class="q-wave" points="
+    95,256 265,256
+    265,224 465,224
+    465,256 665,256
+    665,224 865,224
+    865,256 940,256
+  " />
+
+  
+  <polyline class="q3-wave" points="
+    95,316 465,316
+    465,284 865,284
+    865,316 940,316
+  " />
+
+  
+  <line x1="95" y1="334" x2="940" y2="334" class="axis-line" />
+
+  
+  <text x="140" y="352" class="label-count">1</text>
+  <text x="140" y="368" class="label-bin">0001</text>
+
+  <text x="190" y="352" class="label-count">2</text>
+  <text x="190" y="368" class="label-bin">0010</text>
+
+  <text x="240" y="352" class="label-count">3</text>
+  <text x="240" y="368" class="label-bin">0011</text>
+
+  <text x="290" y="352" class="label-count">4</text>
+  <text x="290" y="368" class="label-bin">0100</text>
+
+  <text x="340" y="352" class="label-count">5</text>
+  <text x="340" y="368" class="label-bin">0101</text>
+
+  <text x="390" y="352" class="label-count">6</text>
+  <text x="390" y="368" class="label-bin">0110</text>
+
+  <text x="440" y="352" class="label-count">7</text>
+  <text x="440" y="368" class="label-bin">0111</text>
+
+  <text x="490" y="352" class="label-count">8</text>
+  <text x="490" y="368" class="label-bin">1000</text>
+
+  <text x="540" y="352" class="label-count">9</text>
+  <text x="540" y="368" class="label-bin">1001</text>
+
+  <text x="590" y="352" class="label-count">10</text>
+  <text x="590" y="368" class="label-bin">1010</text>
+
+  <text x="640" y="352" class="label-count">11</text>
+  <text x="640" y="368" class="label-bin">1011</text>
+
+  <text x="690" y="352" class="label-count">12</text>
+  <text x="690" y="368" class="label-bin">1100</text>
+
+  <text x="740" y="352" class="label-count">13</text>
+  <text x="740" y="368" class="label-bin">1101</text>
+
+  <text x="790" y="352" class="label-count">14</text>
+  <text x="790" y="368" class="label-bin">1110</text>
+
+  <text x="840" y="352" class="label-count">15</text>
+  <text x="840" y="368" class="label-bin">1111</text>
+
+  <text x="890" y="352" class="label-count">0</text>
+  <text x="890" y="368" class="label-bin">0000</text>
+
+  
+  <text x="490" y="410" class="label-note">Each stage toggles on the falling edge (1 → 0) of the preceding bit, dividing output frequency by 2 per stage</text>
+</svg>
