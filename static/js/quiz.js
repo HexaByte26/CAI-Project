@@ -1,5 +1,5 @@
 const quizData = [
-    // ==================== EASY DIFFICULTY (1 - 20) ====================
+    // ==================== EASY DIFFICULTY (1 - 10) ====================
     {
         difficulty: "easy",
         question: "What is a primary function of a digital counter in addition to counting event occurrences via clock pulses?",
@@ -120,64 +120,8 @@ const quizData = [
         answer: 2,
         explanation: "Ripple propagation delay limits maximum clock speed and timing precision compared to synchronous designs."
     },
-    // {
-    //     difficulty: "easy",
-    //     question: "In a multi-stage ripple counter, how does the output transition of an earlier flip-flop affect the next flip-flop in the chain?",
-    //     options: [
-    //         "A. It bypasses propagation delay across intermediate stages.",
-    //         "B. It locks the previous flip-flop until a reset pulse arrives.",
-    //         "C. It serves as the clock trigger for the next stage.",
-    //         "D. It resets all subsequent flip-flops to zero."
-    //     ],
-    //     answer: 2,
-    //     explanation: "In an asynchronous ripple counter, each later flip-flop is clocked by the output of the preceding flip-flop rather than a shared clock."
-    // },
-    // {
-    //     difficulty: "easy",
-    //     question: "What happens to the total settling time of an asynchronous counter when additional flip-flops are cascaded into the circuit?",
-    //     options: [
-    //         "A. It stays constant because only one flip-flop changes per pulse.",
-    //         "B. It becomes zero once the counter reaches its maximum count.",
-    //         "C. It accumulates across stages as signals ripple forward.",
-    //         "D. It decreases as more states share the clock load."
-    //     ],
-    //     answer: 2,
-    //     explanation: "Because each stage waits for the prior stage to trigger, individual flip-flop propagation delays add up along the chain."
-    // },
-    // {
-    //     difficulty: "easy",
-    //     question: "Which statement accurately describes a count-sequence capability difference between asynchronous and synchronous counters?",
-    //     options: [
-    //         "A. Asynchronous counters typically follow fixed UP or DOWN sequence.",
-    //         "B. Neither counter type can count in descending order.",
-    //         "C. Asynchronous counters support arbitrary custom sequences while synchronous counters are fixed.",
-    //         "D. Synchronous counters cannot change their count direction."
-    //     ],
-    //     answer: 0,
-    //     explanation: "The comparison table notes that asynchronous counters operate in a fixed count sequence such as UP or DOWN, whereas synchronous counters can follow any desired sequence."
-    // },
-    // {
-    //     difficulty: "easy",
-    //     question: "Why are decoding errors more likely in an asynchronous counter than in a synchronous counter?",
-    //     options: [
-    //         "A. Asynchronous counters cannot output binary values.",
-    //         "B. Synchronous counters use slower logic gates than ripple counters.",
-    //         "C. Outputs do not all transition at the exact same instant.",
-    //         "D. Asynchronous counters lack flip-flops to hold binary states."
-    //     ],
-    //     answer: 2,
-    //     explanation: "Because flip-flops switch sequentially as the ripple propagates, temporary intermediate states can appear before outputs settle, causing decoding errors."
-    // },
-    // {
-    //     difficulty: "easy",
-    //     question: "Which pair of counter types represents examples of synchronous counters rather than ripple counters?",
-    //     options: [
-    //         "A. Ripple UP counter and ripple DOWN counter.",
-    //         "B. Multiplexer and demultiplexer.",
-    //         "C. SR latch and D latch.",
-    //         "D. Ring counter and Johnson counter."
-    //     ]
-    // },
+
+    // ==================== MEDIUM DIFFICULTY (11 - 20) ====================
     {
         difficulty: "medium",
         question: "A 4-stage asynchronous ripple counter receives a clock pulse at t = 0 where each flip-flop has a propagation delay of t_pd. Assuming all flip-flops toggle in cascade, at which point does the final stage's ripple transition settle?",
@@ -298,6 +242,8 @@ const quizData = [
         answer: 3,
         explanation: "Activating the clear input resets the counter so it cycles back to its initial state and resumes counting."
     },
+
+    // ==================== HARD DIFFICULTY (21 - 30) ====================
     {
         difficulty: "hard",
         question: "In a 4-stage ripple counter where each flip-flop has a propagation delay of 12 ns, assume Q0 toggles at t=12ns after a clock edge and each subsequent bit Qk toggles 12ns after Qk-1 transitions. At what time after the initial clock edge does Q2 complete its transition?",
@@ -417,52 +363,136 @@ const quizData = [
         ],
         answer: 1,
         explanation: "Counters also serve as frequency dividers by producing lower-frequency output waveforms from a higher-frequency input clock."
-    },
+    }
 ];
+
+const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+function shuffleArray(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function stripOptionPrefix(optionText) {
+    return optionText.replace(/^[A-D]\.\s*/, "");
+}
+
+function formatDifficultyLabel(difficulty, count) {
+    const names = {
+        all: "All",
+        easy: "Easy",
+        medium: "Medium",
+        hard: "Hard"
+    };
+    const label = names[difficulty] || "All";
+    return typeof count === "number" ? `${label} (${count})` : label;
+}
 
 document.addEventListener("DOMContentLoaded", () => {
     const questionsContainer = document.getElementById("quiz-questions");
     const scoreEl = document.getElementById("score-value");
     const totalEl = document.getElementById("total-value");
-    const tabBtns = document.querySelectorAll(".tab-btn");
+    const currentDifficultyBadge = document.getElementById("current-difficulty-badge");
+    const openDifficultyBtn = document.getElementById("open-difficulty-btn");
     const resetBtn = document.getElementById("reset-quiz-btn");
 
-    let currentFilter = "all";
-    const userAnswers = {};
+    const difficultyModal = document.getElementById("difficulty-modal");
+    const difficultyChoiceBtns = document.querySelectorAll(".difficulty-choice-btn");
 
-    function getFilteredQuestions() {
-        return quizData
-            .map((item, index) => ({ ...item, originalIndex: index }))
-            .filter((item) => currentFilter === "all" || item.difficulty === currentFilter);
+    const leaveWarningModal = document.getElementById("leave-warning-modal");
+    const stayOnQuizBtn = document.getElementById("stay-on-quiz-btn");
+    const confirmLeaveBtn = document.getElementById("confirm-leave-btn");
+
+    let currentDifficulty = "all";
+    let activeQuestions = [];
+    let userAnswers = {};
+    let pendingNavigationUrl = null;
+    let bypassLeaveWarning = false;
+
+    function hasProgress() {
+        return Object.keys(userAnswers).length > 0;
     }
 
-    function updateScore(filteredQuestions) {
-        const correctCount = filteredQuestions.reduce((acc, item) => {
-            const userAnswer = userAnswers[item.originalIndex];
-            const isCorrect = 
-                userAnswer !== undefined &&
-                item.answer !== undefined &&
-                userAnswer === item.answer;
-            return acc + (isCorrect ? 1 : 0);
+    function buildShuffledInstance(difficulty) {
+        const pool = quizData.filter(
+            (item) => difficulty === "all" || item.difficulty === difficulty
+        );
+
+        return shuffleArray(pool).map((item, idx) => {
+            const indexedOptions = item.options.map((text, optIdx) => ({
+                text: stripOptionPrefix(text),
+                isCorrect: optIdx === item.answer
+            }));
+
+            const shuffledOptions = shuffleArray(indexedOptions).map((opt, newIdx) => ({
+                label: `${OPTION_LETTERS[newIdx]}. ${opt.text}`,
+                isCorrect: opt.isCorrect
+            }));
+
+            const correctIndex = shuffledOptions.findIndex((opt) => opt.isCorrect);
+
+            return {
+                instanceId: idx,
+                difficulty: item.difficulty,
+                question: item.question,
+                options: shuffledOptions.map((opt) => opt.label),
+                answer: correctIndex,
+                explanation: item.explanation
+            };
+        });
+    }
+
+    function startNewSession(difficulty) {
+        currentDifficulty = difficulty;
+        userAnswers = {};
+        activeQuestions = buildShuffledInstance(difficulty);
+        renderQuiz();
+    }
+
+    function openDifficultyModal() {
+        difficultyModal.classList.remove("hidden");
+    }
+
+    function closeDifficultyModal() {
+        difficultyModal.classList.add("hidden");
+    }
+
+    function updateDifficultyIndicator() {
+        currentDifficultyBadge.className = `badge ${currentDifficulty}`;
+        currentDifficultyBadge.textContent = formatDifficultyLabel(
+            currentDifficulty,
+            activeQuestions.length
+        );
+    }
+
+    function updateScore() {
+        const correctCount = activeQuestions.reduce((acc, item) => {
+            const selected = userAnswers[item.instanceId];
+            return acc + (selected !== undefined && selected === item.answer ? 1 : 0);
         }, 0);
+
         scoreEl.textContent = correctCount;
-        totalEl.textContent = filteredQuestions.length;
-        return correctCount
+        totalEl.textContent = activeQuestions.length;
+        return correctCount;
     }
 
     function renderQuiz() {
-        const filteredQuestions = getFilteredQuestions();
+        updateDifficultyIndicator();
         questionsContainer.innerHTML = "";
 
-        filteredQuestions.forEach((item, displayIndex) => {
+        activeQuestions.forEach((item, displayIndex) => {
             const card = document.createElement("div");
             card.className = `question-card ${item.difficulty}`;
 
-            const selectedOption = userAnswers[item.originalIndex];
+            const selectedOption = userAnswers[item.instanceId];
             const isAnswered = selectedOption !== undefined;
 
             const optionsHtml = item.options
-                .map((optHtml, optIndex) => {
+                .map((optText, optIndex) => {
                     let btnClass = "option-btn";
                     if (isAnswered) {
                         if (optIndex === item.answer) {
@@ -476,10 +506,10 @@ document.addEventListener("DOMContentLoaded", () => {
                         <button
                             type="button"
                             class="${btnClass}"
-                            data-question-index="${item.originalIndex}"
+                            data-question-id="${item.instanceId}"
                             data-option-index="${optIndex}"
                             ${isAnswered ? "disabled" : ""}
-                        >${optHtml}</button>
+                        >${optText}</button>
                     `;
                 })
                 .join("");
@@ -499,42 +529,100 @@ document.addEventListener("DOMContentLoaded", () => {
             questionsContainer.appendChild(card);
         });
 
-        const correctCount = updateScore(filteredQuestions);
+        const correctCount = updateScore();
         localStorage.setItem("cai_latest_quiz_score", correctCount);
-        localStorage.setItem("cai_latest_quiz_total", filteredQuestions.length);
+        localStorage.setItem("cai_latest_quiz_total", activeQuestions.length);
     }
 
-    // Event delegation for answer selection
+    // Answer selection
     questionsContainer.addEventListener("click", (event) => {
         const button = event.target.closest(".option-btn");
         if (!button || button.disabled) return;
 
-        const qIndex = Number(button.dataset.questionIndex);
+        const qId = Number(button.dataset.questionId);
         const optIndex = Number(button.dataset.optionIndex);
 
-        if (userAnswers[qIndex] === undefined) {
-            userAnswers[qIndex] = optIndex;
+        if (userAnswers[qId] === undefined) {
+            userAnswers[qId] = optIndex;
             renderQuiz();
         }
     });
 
-    // Difficulty filter tabs
-    tabBtns.forEach((btn) => {
+    // Difficulty modal triggers
+    openDifficultyBtn.addEventListener("click", openDifficultyModal);
+
+    difficultyChoiceBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-            tabBtns.forEach((tab) => tab.classList.remove("active"));
-            btn.classList.add("active");
-            currentFilter = btn.dataset.difficulty;
-            renderQuiz();
+            const chosenDifficulty = btn.dataset.difficulty || "all";
+            startNewSession(chosenDifficulty);
+            closeDifficultyModal();
+            window.scrollTo({ top: 0, behavior: "smooth" });
         });
     });
 
-    // Reset button
+    // Reset & reshuffle current difficulty
     resetBtn.addEventListener("click", () => {
-        Object.keys(userAnswers).forEach((key) => delete userAnswers[key]);
-        renderQuiz();
+        startNewSession(currentDifficulty);
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    // Warn before leaving via internal links when progress exists
+    document.addEventListener("click", (event) => {
+        if (bypassLeaveWarning || !hasProgress()) return;
+
+        const link = event.target.closest("a[href]");
+        if (!link) return;
+
+        const href = link.getAttribute("href");
+        if (
+            !href ||
+            href.startsWith("#") ||
+            href.startsWith("javascript:") ||
+            link.target === "_blank" ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
+
+        const targetUrl = new URL(link.href, window.location.origin);
+        if (
+            targetUrl.pathname === window.location.pathname &&
+            targetUrl.search === window.location.search
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        pendingNavigationUrl = link.href;
+        leaveWarningModal.classList.remove("hidden");
+    });
+
+    stayOnQuizBtn.addEventListener("click", () => {
+        pendingNavigationUrl = null;
+        leaveWarningModal.classList.add("hidden");
+    });
+
+    confirmLeaveBtn.addEventListener("click", () => {
+        bypassLeaveWarning = true;
+        userAnswers = {};
+        leaveWarningModal.classList.add("hidden");
+        if (pendingNavigationUrl) {
+            window.location.href = pendingNavigationUrl;
+        }
+    });
+
+    // Warn before browser tab close / reload / external navigation when progress exists
+    window.addEventListener("beforeunload", (event) => {
+        if (bypassLeaveWarning || !hasProgress()) return;
+        event.preventDefault();
+        event.returnValue = "";
+    });
+
+    // Initial shuffled setup + prompt user to choose difficulty
+    activeQuestions = buildShuffledInstance("all");
     renderQuiz();
+    openDifficultyModal();
 });
-        
