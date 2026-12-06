@@ -35,12 +35,15 @@
 						{% endfor %}
 					</ul>
 				</li>
-
-				<li><a href="#">Quiz</a></li>
+				<li><a href="{{ url_for('views.quiz') }}"{% if request.path == url_for('views.quiz') %} aria-current="page"{% endif %}>Quizzes</a></li>
 			</ul>
 
 			<ul class="nav-right">
-				<li><a href="/dashboard">Account</a></li>
+				<li>
+					<a href="{{ url_for('views.dashboard') }}"{% if request.path == url_for('views.dashboard') %} aria-current="page"{% endif %}>
+						{{ session['user']['fname'] if session.get('user') and session['user'].get('fname') else 'Account' }}
+					</a>
+				</li>
 			</ul>
 		</nav>
 	</header>

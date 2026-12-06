@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Digital Counters Quiz | Sequential Circuits{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
+{% endblock %}
+
+{% block main_content %}
+<div class="quiz-container">
+    <header class="quiz-header">
+        <h1>Digital Counters Assessment</h1>
+        <p>Test your knowledge of synchronous, asynchronous, and decade counters.</p>
+        
+        <div class="quiz-controls">
+            <div class="difficulty-tabs" role="tablist">
+                <button class="tab-btn active" data-difficulty="all">All (40)</button>
+                <button class="tab-btn" data-difficulty="easy">Easy (20)</button>
+                <button class="tab-btn" data-difficulty="medium">Medium (10)</button>
+                <button class="tab-btn" data-difficulty="hard">Hard (10)</button>
+            </div>
+            <div class="score-badge">
+                Score: <span id="score-value">0</span> / <span id="total-value">40</span>
+            </div>
+        </div>
+    </header>
+
+    <div id="quiz-questions" class="questions-list"></div>
+
+    <div class="quiz-footer">
+        <button id="reset-quiz-btn" class="btn-secondary">Reset Quiz</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}
