@@ -1,16 +1,22 @@
-// NAV BAR: hide on scroll down, show on scroll up, frosted once the page has scrolled
+// NAV BAR: hide on scroll down, show on scroll up, frosted once the page has scrolled.
+// Also shows the back-to-top button after scrolling a bit.
 let lastScrollPosition = 0;
 const navbar = document.querySelector('.smart-nav');
+const backToTop = document.querySelector('.back-to-top-button');
 
 window.addEventListener('scroll', () => {
-  const current = window.pageYOffset || document.documentElement.scrollTop;
+  const current = window.scrollY;
 
-  navbar.classList.toggle('nav-hidden', current > lastScrollPosition && current > 80);
-  navbar.classList.toggle('nav-solid', current > 10);
+  if (navbar) {
+    navbar.classList.toggle('nav-hidden', current > lastScrollPosition && current > 80);
+    navbar.classList.toggle('nav-solid', current > 10);
+  }
+
+  if (backToTop) backToTop.classList.toggle('visible', current > 300);
 
   // <= 0 check prevents odd behaviour from mobile "bounce" scrolling at the very top
   lastScrollPosition = current <= 0 ? 0 : current;
-});
+}, { passive: true });
 
 // TOPICS DROPDOWN: click/tap to open; closes on pick, outside click or Escape
 document.querySelectorAll('.dropdown').forEach(dropdown => {

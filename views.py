@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, abort, redirect, url_for
 
 views = Blueprint('views', __name__)
 
@@ -10,22 +10,25 @@ def index():
 def front_page():
   return render_template('landing_page.html')
 
-@views.route('/home')
-def home():
-  return render_template('home.html')
-
 @views.route('/topic')
 def sequential_circuit():
   return render_template('topic.html')
 
-@views.route('/sub-topic-<number>')
+@views.route('/sub-topic-<int:number>')
 def sub_topic(number):
-  if int(number) > 2 or int(number) < 1:
-    return
-  
-  return render_template(f'sub_topic_{number}_gen.html')
+  if number not in (1, 2):
+    abort(404)
+  return render_template(f'sub_topic_{number}.html')
+
+@views.route('/dashboard')
+def dashboard():
+  return render_template('dashboard.html')
+
+@views.route('/logout')
+def logout():
+  # placeholder until real login sessions exist
+  return redirect(url_for('views.front_page'))
 
 @views.route('/user-<tup_id>')
-@views.route('/dashboard')
-def user():
+def user(tup_id):
   return render_template('dashboard.html')

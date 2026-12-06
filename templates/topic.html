@@ -1,107 +1,124 @@
-{% extends "base.html"%}
-{% block title%}Home | Counters{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Home | Counters{% endblock %}
+
 {% block hero_section %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/topic.css')}}">
-<section class="hero_section hero_section_box_shadow">
+<section class="hero_section" style="--hero-image: url('{{ url_for('static', filename='images/hero-section-bg-4.jpg') }}')">
 	<h1 class="hero_title">Sequential Logic Circuit</h1>
 	<h2 class="hero_subtitle">Asynchronous Counter and Synchronous Counter</h2>
 </section>
 {% endblock %}
+
 {% block main_content %}
-<section class="content">
-	<div>
+<div class="content">
+
+	<section class="block">
 		<p>A <i>counter</i> is a digital electronic device that counts the number of times an event occurs using a clock signal. With each clock pulse, the count changes, such as in an up counter where the count increases by one. Counters are built using <i>flip-flops</i> and can follow fixed or custom sequences like 0, 1, 3, 2. They can also act as <i>frequency dividers</i> by reducing the input <i>clock frequency</i>.</p>
-	</div>
+	</section>
 
-	<div class="two-column-grid-layout">
-		<div class="column-item column-item-1">
-			<img src="{{ url_for('static', filename='images/timer.jpg')}}" alt="timer image" class="image-content">
-			<p class="column-body-text">They are widely used in digital systems for tasks like frequency division, event counting, and time measurement.</p>
+	<section class="photo-row">
+		<p>They are widely used in digital systems for tasks like frequency division, event counting, and time measurement.</p>
+		<div class="photo">
+			<img src="{{ url_for('static', filename='images/timer.jpg') }}" alt="Timer">
 		</div>
-		<div class="column-item column-item-2">
-			<img src="{{ url_for('static', filename='images/accuracy.jpg')}}" alt="accuracy image" class="image-content">
-			<p class="column-body-text">Their design and operation play a crucial role in determining the accuracy and efficiency of digital circuits.</p>
-		</div>
-	</div>
+	</section>
 
-	<div class="classifications-wrapper">
+	<section class="photo-row reverse">
+		<p>Their design and operation play a crucial role in determining the accuracy and efficiency of digital circuits.</p>
+		<div class="photo">
+			<img src="{{ url_for('static', filename='images/accuracy.jpg') }}" alt="Accuracy">
+		</div>
+	</section>
+
+	<section class="classifications-wrapper">
 		<h2 class="heading">Sequential Circuits Counter Classifications:</h2>
 		<div class="classification-card-wrapper">
-			<div class="classification-card">
+			<a class="classification-card" href="{{ url_for('views.sub_topic', number=1) }}">
 				<h3 class="class-card-title">Asynchronous Counter</h3>
-				<p class="class-card-body-text">State chagnes occur independently in response to internal input changes</p>
-			</div>
-			<div class="classification-card">
+				<p class="class-card-body-text">State changes occur independently in response to internal input changes</p>
+				<span class="card-link">Explore the Asynchronous Counter</span>
+			</a>
+			<a class="classification-card" href="{{ url_for('views.sub_topic', number=2) }}">
 				<h3 class="class-card-title">Synchronous Counter</h3>
 				<p class="class-card-body-text">All state changes are synchronized by a common, external clock signal</p>
-			</div>
+				<span class="card-link">Explore the Synchronous Counter</span>
+			</a>
 		</div>
-	</div>
+	</section>
 
-	<div class="three-card-layout-wrapper">
-		<h1>Practical Uses of Counters:</h1>
-	
+	<section class="three-card-layout-wrapper">
+		<h2>Practical Uses of Counters:</h2>
 		<div class="three-card-layout">
 			<div class="card-item">
-				<span class="card-image"><img src="{{ url_for('static', filename='images/time.png')}}" alt=""></span>
+				<span class="card-image"><img src="{{ url_for('static', filename='images/time.png') }}" alt=""></span>
 				<p class="card-body-text"><span>Timers and clocks:</span> Count clock pulses to measure intervals or divide frequency.</p>
 			</div>
 			<div class="card-item">
-				<span class="card-image"><img src="{{ url_for('static', filename='images/chip.png')}}" alt=""></span>
+				<span class="card-image"><img src="{{ url_for('static', filename='images/chip.png') }}" alt=""></span>
 				<p class="card-body-text"><span>Processors and memory:</span> Track instruction addresses in a program counter or step through memory addresses.</p>
 			</div>
 			<div class="card-item">
-				<span class="card-image"><img src="{{ url_for('static', filename='images/heartbeat.png')}}" alt=""></span>
+				<span class="card-image"><img src="{{ url_for('static', filename='images/heartbeat.png') }}" alt=""></span>
 				<p class="card-body-text"><span>Event and pulse counting:</span> Tally external pulses in industrial sensors, counters, or measurement tools.</p>
 			</div>
 		</div>
-	</div>
+	</section>
 
-	<div class="counter-differences-wrapper">
-		<h2 class="counter-differences-heading">Synchronous vs. Asynchronous Counter</h2>
-		<table border="1" cellpadding="8" cellspacing="0" class="counter-differences-table">
-			<thead>
-				<tr>
-					<th>Synchronous Counter</th>
-					<th>Asynchronous Counter</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td>In synchronous counter we use a universal clock that is common to all flip flops through out the circuit.</td>
-					<td>In asynchronous counter main clock is only applied to the first flip flop and then for rest of flip flops the output of previous flip flop is taken as a clock.</td>
-				</tr>
-				<tr>
-					<td>Synchronous Counter is faster in operation as compared to Asynchronous Counter.</td>
-					<td>Asynchronous Counter is slower as compared to synchronous counter in operation.</td>
-				</tr>
-				<tr>
-					<td>Synchronous Counter does not produce any decoding errors.</td>
-					<td>Asynchronous Counter produces decoding error.</td>
-				</tr>
-				<tr>
-					<td>Synchronous Counter is also called Parallel Counter.</td>
-					<td>Asynchronous Counter is also called Serial Counter.</td>
-				</tr>
-				<tr>
-					<td>Synchronous Counter designing as well implementation are complex due to increasing the number of states.</td>
-					<td>Asynchronous Counter designing as well as implementation is very easy.</td>
-				</tr>
-				<tr>
-					<td>Synchronous Counter will operate in any desired count sequence.</td>
-					<td>Asynchronous Counter will operate only in fixed count sequence (UP/DOWN).</td>
-				</tr>
-				<tr>
-					<td>Synchronous Counter examples are: Ring counter, Johnson counter.</td>
-					<td>Asynchronous Counter examples are: Ripple UP counter, Ripple DOWN counter.</td>
-				</tr>
-				<tr>
-					<td>In synchronous counter, propagation delay is less.</td>
-					<td>In asynchronous counter, there is high propagation delay.</td>
-				</tr>
-			</tbody>
-		</table>
-	</div>
+	<section class="block" id="comparison">
+		<h2>Synchronous vs. Asynchronous Counter</h2>
+		<div class="table-scroll">
+			<table class="data-table text-table wide">
+				<thead>
+					<tr>
+						<th scope="col">Feature</th>
+						<th scope="col">Synchronous Counter</th>
+						<th scope="col">Asynchronous Counter</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Clock</th>
+						<td>In synchronous counter we use a universal clock that is common to all flip flops through out the circuit.</td>
+						<td>In asynchronous counter main clock is only applied to the first flip flop and then for rest of flip flops the output of previous flip flop is taken as a clock.</td>
+					</tr>
+					<tr>
+						<th scope="row">Speed</th>
+						<td>Synchronous Counter is faster in operation as compared to Asynchronous Counter.</td>
+						<td>Asynchronous Counter is slower as compared to synchronous counter in operation.</td>
+					</tr>
+					<tr>
+						<th scope="row">Decoding errors</th>
+						<td>Synchronous Counter does not produce any decoding errors.</td>
+						<td>Asynchronous Counter produces decoding error.</td>
+					</tr>
+					<tr>
+						<th scope="row">Also called</th>
+						<td>Synchronous Counter is also called Parallel Counter.</td>
+						<td>Asynchronous Counter is also called Serial Counter.</td>
+					</tr>
+					<tr>
+						<th scope="row">Design</th>
+						<td>Synchronous Counter designing as well implementation are complex due to increasing the number of states.</td>
+						<td>Asynchronous Counter designing as well as implementation is very easy.</td>
+					</tr>
+					<tr>
+						<th scope="row">Count sequence</th>
+						<td>Synchronous Counter will operate in any desired count sequence.</td>
+						<td>Asynchronous Counter will operate only in fixed count sequence (UP/DOWN).</td>
+					</tr>
+					<tr>
+						<th scope="row">Examples</th>
+						<td>Synchronous Counter examples are: Ring counter, Johnson counter.</td>
+						<td>Asynchronous Counter examples are: Ripple UP counter, Ripple DOWN counter.</td>
+					</tr>
+					<tr>
+						<th scope="row">Propagation delay</th>
+						<td>In synchronous counter, propagation delay is less.</td>
+						<td>In asynchronous counter, there is high propagation delay.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
 
-</section>
+</div>
 {% endblock %}

@@ -1,67 +1,194 @@
-{% extends 'base.html'%}
-{% block title%}Asynchronous Counter | Sequential Circuit {% endblock%}
+{% extends 'base.html' %}
+{% block title %}Asynchronous Counter | Counters{% endblock %}
+
 {% block hero_section %}
-<section class="hero_section">
+<section class="hero_section" style="--hero-image: url('{{ url_for('static', filename='images/hero-section-bg-3.jpg') }}')">
 	<h1 class="hero_title">Asynchronous Counter</h1>
+	<h2 class="hero_subtitle">Ripple Counter &amp; Serial Triggering</h2>
 </section>
 {% endblock %}
+
 {% block main_content %}
-<section class="content">
-	<p>An Asynchronous Counter, or Ripple Counter, is a counter where there is no common (universal) clock for all flip-flops, only the first flip-flop is driven by the main clock, and each subsequent flip-flop is triggered by the output of the previous one, causing the count to ripple through the circuit.</p>
+<div class="content">
 
-	<ul>
-		<li>Flip-flops change state one after another, causing a ripple effect.</li>
-		<li>Only the first flip-flop gets the external clock; others rely on preceding outputs.</li>
-	</ul>
+	<section class="block">
+		<p>An <i>Asynchronous Counter</i>, or <i>Ripple Counter</i>, is a counter where there is no common (universal) clock for all flip-flops. Only the first flip-flop is driven by the main clock, and each subsequent flip-flop is triggered by the output of the previous one, causing the count to ripple through the circuit.</p>
+		<ul class="pill-list">
+			<li class="pill-item">Flip-flops change state one after another, causing a ripple effect.</li>
+			<li class="pill-item">Only the first flip-flop gets the external clock; others rely on preceding outputs.</li>
+		</ul>
+		<p class="key-idea"><strong>Key idea:</strong> the circuit reacts to input changes as they happen. Its memory is basically feedback loops plus gate delays.</p>
+	</section>
 
-	<div class="image_content">
-		<img src="{{ url_for('static', filename='')}}" alt="asynchronous-counter-circuit-diagram">
-		<img src="{{ url_for('static', filename='')}}" alt="asynchronous-counter-timing-diagram">
-	</div>
+	<section class="block">
+		<h2>Instead of a clock, it relies on:</h2>
+		<div class="rule-grid">
+			<div class="rule"><strong>Feedback</strong> from the output back to the input</div>
+			<div class="rule"><strong>Propagation delay</strong> of the gates (this acts as the memory)</div>
+			<div class="rule"><strong>Input changes</strong> (events) to trigger state changes</div>
+		</div>
+	</section>
 
-	<p>From the timing diagram, Q0 changes immediately at the rising edge of the clock, Q1 changes at the rising edge of Q0, and the same pattern continues for Q2 and Q3. This step-by-step change creates a ripple effect through the flip-flops, which is why it is called a ripple counter or serial counter. A ripple counter is a cascade of flip-flops where the output of one flip-flop acts as the clock input for the next.</p>
+	<section class="block">
+		<figure class="diagram full">
+			<div class="diagram-card">
+				<img src="{{ url_for('static', filename='images/asynchronous-counter-diagram.png') }}" alt="Asynchronous counter circuit diagram">
+			</div>
+		</figure>
+		<p>From the timing diagram, Q0 changes immediately at the rising edge of the clock, Q1 changes at the rising edge of Q0, and the same pattern continues for Q2 and Q3. This step-by-step change creates a ripple effect through the flip-flops, which is why it is called a ripple counter or serial counter. A ripple counter is a cascade of flip-flops where the output of one flip-flop acts as the clock input for the next.</p>
+	</section>
 
-</section>
+	<section class="block" id="ripple-up-counter">
+		<h2>Building an Asynchronous (Ripple) Up Counter</h2>
 
-<section class="content advantages_section">
-	
-	<h1 class="section_title">Advantages of Asynchronous Counters:</h1>
+		<div class="split diagram-wide">
+			<p>Start with four JK flip-flops, all set to toggle mode (<code>J = K = 1</code>). Their Q outputs are the four bits of the count.</p>
+			<figure class="diagram">
+				<div class="diagram-card">
+					<img src="{{ url_for('static', filename='images/async_jk_toggle.png') }}"
+						 alt="Four JK flip-flops in toggle mode with J and K tied to Vdd; the clock connections between stages are not yet connected">
+				</div>
+				<figcaption>Four JK flip-flops in toggle mode.</figcaption>
+			</figure>
+		</div>
 
-	<ul>
-		<li>Simple Design: Each flip-flop triggers the next, no common clock needed.</li>
-		<li>Lower Power Consumption: Flip-flops change one at a time, saving power.</li>
-		<li>Cost-Effective: Fewer components make it cheaper to build.</li>
-		<li>Good for Low-Speed Use: Suitable for basic timers and event counters.</li>
-		<li>Flexible: Works well when precise synchronization isn’t required.</li>
-	</ul>
+		<div class="split diagram-wide">
+			<p>Now connect the clocks. Only the first flip-flop gets the external clock. Each next flip-flop is clocked by the output of the previous one. With negative-edge triggered flip-flops (the small bubble on the clock input), connect each clock input to the Q output of the flip-flop before it. When that bit falls from 1 to 0, the falling edge toggles the next bit.</p>
+			<figure class="diagram">
+				<div class="diagram-card">
+					<img src="{{ url_for('static', filename='images/async_up_counter_4bit.png') }}"
+						 alt="Four-bit asynchronous up counter: the external clock drives the first flip-flop and each Q output drives the clock input of the next">
+				</div>
+				<figcaption>A four-bit "up" counter.</figcaption>
+			</figure>
+		</div>
 
-</section>
+		<p>When this circuit is clocked by a repeating pulse source, it produces these output waveforms. Notice that the clock does not need a 50% duty cycle, because every output bit comes from its own flip-flop.</p>
+		<figure class="diagram full">
+			<div class="diagram-card">
+				<img src="{{ url_for('static', filename='images/async_waveforms_4bit.png') }}"
+					 alt="Output waveforms of the four-bit up counter: each higher bit toggles at half the rate of the bit before it">
+			</div>
+			<figcaption>Output waveforms of the four-bit up counter.</figcaption>
+		</figure>
+	</section>
 
-<section class="content disadvantages_section">
+	<section class="block" id="ripple-3bit">
+		<h2>Example: 3-bit Ripple Counter</h2>
+		<div class="split diagram-wide">
+			<div class="block">
+				<p>With T flip-flops (<code>T = 1</code>, always toggling) triggered on the falling edge:</p>
+				<ul>
+					<li>CLK clocks FF0</li>
+					<li>Q<sub>0</sub> clocks FF1</li>
+					<li>Q<sub>1</sub> clocks FF2</li>
+				</ul>
+			</div>
+			<figure class="diagram">
+				<div class="diagram-card">
+					<img src="{{ url_for('static', filename='images/async_ripple_3bit.png') }}"
+						 alt="3-bit asynchronous ripple counter built from three T flip-flops, each clocked by the output of the one before it">
+				</div>
+				<figcaption>A 3-bit asynchronous (ripple) counter. Each stage is clocked by the stage before it.</figcaption>
+			</figure>
+		</div>
+		<p>Each stage divides the frequency by 2: <code>Q<sub>0</sub> = CLK / 2</code>, <code>Q<sub>1</sub> = CLK / 4</code>, <code>Q<sub>2</sub> = CLK / 8</code>.</p>
+	</section>
 
-	<h1 class="section_title">Disadvantages of Asynchronous Counters:</h1>
+	<section class="classifications-wrapper">
+		<h2 class="heading">Asynchronous Counter Trade-Offs:</h2>
+		<div class="classification-card-wrapper">
+			<div class="classification-card">
+				<h3 class="class-card-title">Advantages</h3>
+				<ul class="class-card-body-text">
+					<li><strong>Simple Design:</strong> Each flip-flop triggers the next, no common clock needed.</li>
+					<li><strong>Lower Power Consumption:</strong> Flip-flops change one at a time, saving power.</li>
+					<li><strong>Cost-Effective:</strong> Fewer components make it cheaper to build.</li>
+					<li><strong>Good for Low-Speed Use:</strong> Suitable for basic timers and event counters.</li>
+					<li><strong>Flexible:</strong> Works well when precise synchronization isn’t required.</li>
+				</ul>
+			</div>
+			<div class="classification-card">
+				<h3 class="class-card-title">Disadvantages</h3>
+				<ul class="class-card-body-text">
+					<li><strong>Slower Operation:</strong> Sequential triggering causes delays.</li>
+					<li><strong>Timing Issues:</strong> Ripple effect can lead to errors at high speeds.</li>
+					<li><strong>Less Accurate:</strong> Propagation delays reduce precision.</li>
+					<li><strong>Limited Speed:</strong> Not suitable for fast applications.</li>
+					<li><strong>Reduced Reliability:</strong> More prone to glitches as flip-flops increase.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
 
-	<ul>
-		<li>Slower Operation: Sequential triggering causes delays.</li>
-		<li>Timing Issues: Ripple effect can lead to errors at high speeds.</li>
-		<li>Less Accurate: Propagation delays reduce precision.</li>
-		<li>Limited Speed: Not suitable for fast applications.</li>
-		<li>Reduced Reliability: More prone to glitches as flip-flops increase.</li>
-	</ul>
+	<section class="block" id="async-problems">
+		<h2>Operating Modes and Common Problems</h2>
+		<p>A counter can have an up/down control input. Two sets of AND gates detect the "up" and "down" patterns, and OR gates combine them into the J and K inputs. The control line enables only one of the two sets at a time.</p>
 
-</section>
+		<div class="split">
+			<div class="block">
+				<h3>Fundamental Mode</h3>
+				<p>Asynchronous circuits are usually assumed to work in fundamental mode:</p>
+				<ul>
+					<li>Only one input changes at a time.</li>
+					<li>The circuit has enough time to settle into a stable state before the next change.</li>
+				</ul>
+			</div>
+			<div class="block">
+				<h3>Race Conditions</h3>
+				<p>A race happens when two or more state variables must change at the same time, but different gate delays make them change at slightly different moments.</p>
+			</div>
+		</div>
 
-<section class="content">
-	<h1 class="section_title">Decade Counter</h1>
+		<h3>Types of races</h3>
+		<div class="table-scroll">
+			<table class="data-table text-table">
+				<thead>
+					<tr>
+						<th scope="col">Type</th>
+						<th scope="col">Meaning</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><th scope="row">Non-critical race</th><td>The circuit ends in the correct stable state no matter which variable changes first.</td></tr>
+					<tr><th scope="row">Critical race</th><td>The final stable state depends on which variable changes first, which gives wrong behavior.</td></tr>
+				</tbody>
+			</table>
+		</div>
 
-	<p>Counts ten states and then resets to its initial state. The most common decade counter counts from 0 to 9, but it can also be designed to count any ten states within 0 to 15 in a 4-bit counter before resetting.</p>
+		<h3>Hazards (Glitches)</h3>
+		<div class="split">
+			<div class="block">
+				<p>A hazard is an unwanted, brief pulse caused by unequal delays in the logic.</p>
+				<ul>
+					<li><strong>Static hazard:</strong> the output should stay constant but glitches.</li>
+					<li><strong>Dynamic hazard:</strong> the output should change once but changes several times.</li>
+				</ul>
+			</div>
+			<p class="key-idea">In synchronous circuits a glitch is usually harmless because it is ignored between clock edges. In asynchronous circuits, a glitch can change the stored state.</p>
+		</div>
+	</section>
 
-	<h2 class="section_subtitle">Truth table for simple decade counter:</h2>
-	<div class="horizontal-direction">
-		<img src="" alt="decade_counter_truth_table">
-		<img src="" alt="decade_counter_circuit_diagram">
-	</div>
+	<section class="block decade-counter-wrapper" id="decade-counter">
+		<h2>Decade Counter</h2>
+		<p>Counts ten states and then resets to its initial state. The most common decade counter counts from 0 to 9, but it can also be designed to count any ten states within 0 to 15 in a 4-bit counter before resetting.</p>
+		<div class="decade-counter-image-wrapper">
+			<img src="{{ url_for('static', filename='images/decade-counter-truth-table.png') }}" alt="Decade counter truth table">
+			<img src="{{ url_for('static', filename='images/decade-counter-circuit-diagram.png') }}" alt="Decade counter circuit diagram">
+		</div>
+		<p>From the circuit diagram, a NAND gate is connected to Q3 and Q1 and its output is fed to the clear input because the binary representation of 10 is 1010. When Q3 and Q1 both become 1, the NAND gate output goes low, activating the clear input, so the counter resets at 10 and starts counting again from 0.</p>
+	</section>
 
-	<p>From the circuit diagram, a NAND gate is connected to Q3 and Q1 and its output is fed to the clear input because the binary representation of 10 is 1010. When Q3 and Q1 both become 1, the NAND gate output goes low, activating the clear input, so the counter resets at 10 and starts counting again from 0.</p>
-</section>
-{% endblock%}
+	<section class="block takeaways" id="async-takeaways">
+		<h2>Key Takeaways</h2>
+		<ul>
+			<li>Asynchronous circuits have no common clock. State changes when inputs change.</li>
+			<li>A ripple counter is the most common example: each flip-flop clocks the next.</li>
+			<li>Strobing hides the false counts from circuits that read the counter.</li>
+			<li>Races and hazards are the main design challenges.</li>
+			<li>Synchronous design is more common in practice because it is more predictable.</li>
+		</ul>
+	</section>
+
+</div>
+{% endblock %}

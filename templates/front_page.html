@@ -1,42 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Sequential Circuits</title>
-    <link rel="stylesheet" href="/static/css/Main.css">
-    <link rel="stylesheet" href="/static/css/front_page.css">
-    <script src="static/js/java.js" defer></script>
-</head>
-<body>
-    <header class="smart-nav">
-        <nav class="nav-bar">
-            <ul class="nav-left">
-                <li><a href="{{ url_for('views.index') }}">Home</a></li>
+{% extends 'base.html' %}
+{% block title %}The Sequential Circuits{% endblock %}
 
-                <li class="dropdown">
-                    <button class="dropdown-toggle" type="button"
-                            aria-haspopup="true" aria-expanded="false" aria-controls="topics-menu">
-                        Topics <span class="caret" aria-hidden="true"></span>
-                    </button>
-                    <ul class="dropdown-menu" id="topics-menu">
-                        <li><a href="#sequential-circuits">Sequential Circuits</a></li>
-                        <li><a href="#memory">The Secret Ingredient: Memory</a></li>
-                        <li><a href="#comparison">Combinational vs Sequential</a></li>
-                        <li><a href="#counters">Counters</a></li>
-                    </ul>
-                </li>
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/front_page.css') }}">
+{% endblock %}
 
-                <li><a href="#">Quizzes</a></li>
-            </ul>
-
-            <ul class="nav-right">
-                <li><a href="#">Account</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main class="page-contents">
+{% block main_content %}
         <section class="title-section">
             <h1 class="chrome-text">The Sequential Circuits</h1>
         </section>
@@ -48,7 +17,7 @@
                 <p>Unlike basic logic circuits that only react to what is happening right now</p>
             </div>
             <div class="image-block">
-                <img src="elevator_image.jpeg" alt="Elevator Picture">
+                <img src="{{ url_for('static', filename='images/elevator_image.jpeg') }}" alt="Elevator Picture">
             </div>
         </section>
 
@@ -60,19 +29,19 @@
 
             <div class="concept-cards">
                 <div class="card glass">
-                    <img src="input-pic.jpg" alt="Current Inputs">
+                    <img src="{{ url_for('static', filename='images/input-pic.jpg') }}" alt="Current Inputs">
                     <h3>1. Current Inputs</h3>
                     <p>They look at the data coming in right now.</p>
                 </div>
 
                 <div class="card glass">
-                    <img src="memory-pic.jpg" alt="Memory">
+                    <img src="{{ url_for('static', filename='images/memory-pic.jpg') }}" alt="Memory">
                     <h3>2. Past States</h3>
                     <p>They remember exactly what happened a moment ago.</p>
                 </div>
 
                 <div class="card glass">
-                    <img src="action-pic.jpg" alt="Next Action">
+                    <img src="{{ url_for('static', filename='images/action-pic.jpg') }}" alt="Next Action">
                     <h3>3. Next Action</h3>
                     <p>They combine both pieces of information to decide what to do next.</p>
                 </div>
@@ -85,9 +54,10 @@
                 <p>One of the most important jobs of a sequential circuit is counting. In digital electronics, counters track time or divide frequencies.</p>
             </div>
             <div class="image-block">
-                <img src="digital-counter.jpg" alt="Digital Counter Circuit">
+                <img src="{{ url_for('static', filename='images/digital-counter.jpg') }}" alt="Digital Counter Circuit">
             </div>
         </section>
+
         <section class="compare-section">
             <div class="emphasis-header">
                 <h2 class="chrome-text">Combinational vs Sequential Circuits</h2>
@@ -140,13 +110,4 @@
                 </ul>
             </div>
         </section>
-        <section class="title-section">
-            <h1 class="chrome-text">The Synchronous Sequential Circuits</h1>
-        </section>
-        <div class="emphasis-header">
-                <h2 class="chrome-text">The Secret Ingredient: Memory</h2>
-                <p>Unlike basic logic circuits, sequential circuits have something special. They don't just react; they remember. Here is how they decide what to do:</p>
-        </div>
-    </main>
-</body>
-</html>
+{% endblock %}
