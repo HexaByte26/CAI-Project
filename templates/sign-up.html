@@ -1,36 +1,23 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Sign Up | Counters</title>
-</head>
-<body>
-	<section class="sign-up-page-wr">
-		
-	</section>
-</body>
-</html> -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Sign Up | Sequential Circuit</title>
-	<link rel="stylesheet" href="/static/css/sign-up.css">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/Main.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/sign-up.css') }}">
 </head>
 <body>
 	<main class="auth-layout">
-		<!-- Left Brand & Visual Panel (inspired by topic.html hero_section) -->
+		<!-- Left Brand & Visual Panel -->
 		<section class="auth-hero">
 			<div class="auth-brand">
-				<img src="/static/images/acts-logo.png" alt="ACTS Logo" class="acts-logo">
+				<img src="{{ url_for('static', filename='images/acts-logo.png') }}" alt="ACTS Logo" class="acts-logo">
 				<span class="brand-tag">Sequential Logic Circuit</span>
 			</div>
 
 			<div class="hero-copy">
-				<h1 class="hero_title">Create Your Account</h1>
+				<h1 class="hero_title chrome-text">Create Your Account</h1>
 				<p class="hero_subtitle">Master Asynchronous &amp; Synchronous Counters, Timing Diagrams, and Logic Quizzes.</p>
 			</div>
 
@@ -40,18 +27,28 @@
 				<li>Compare Ripple vs. Parallel Counter behavior</li>
 			</ul>
 
-			<a href="/topic" class="back-home-link">&larr; Back to Sequential Logic Circuit</a>
+			<a href="{{ url_for('views.front_page') }}" class="back-home-link">&larr; Back to Landing Page</a>
 		</section>
 
-		<!-- Right Form Panel (styled with base.css tokens & card structure) -->
+		<!-- Right Sign-Up Form Panel -->
 		<section class="auth-form-panel">
-			<div class="auth-card">
+			<div class="auth-card glass">
 				<div class="auth-card-header">
 					<h2>Sign Up</h2>
 					<p>Enter your TUPC and GSFE credentials to get started.</p>
 				</div>
 
-				<form class="signup-form" action="#" method="post">
+				{% with messages = get_flashed_messages() %}
+				{% if messages %}
+				<div class="flash-messages" role="alert">
+					{% for message in messages %}
+					<p class="flash-item">{{ message }}</p>
+					{% endfor %}
+				</div>
+				{% endif %}
+				{% endwith %}
+
+				<form class="signup-form" action="{{ url_for('auth.sign_up') }}" method="post">
 					<div class="form-row">
 						<div class="form-group">
 							<label for="tupc-id">TUPC ID</label>
@@ -59,7 +56,7 @@
 						</div>
 						<div class="form-group">
 							<label for="gsfe-email">GSFE Email</label>
-							<input type="email" id="gsfe-email" name="gsfe_email" placeholder="student@gsfe.tup.edu.ph" required>
+							<input type="email" id="gsfe-email" name="gsfe_email" placeholder="student@gsfe.tupcavite.edu.ph" required>
 						</div>
 					</div>
 
@@ -76,7 +73,7 @@
 
 					<div class="form-group">
 						<label for="password">Password</label>
-						<input type="password" id="password" name="password" placeholder="Create a strong password" minlength="8" required>
+						<input type="password" id="password" name="password" placeholder="Create a strong password (8+ chars)" minlength="8" required>
 					</div>
 
 					<div class="form-group">
@@ -93,7 +90,7 @@
 				</form>
 
 				<p class="auth-switch">
-					Already have an account? <a href="/login">Log in</a>
+					Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a>
 				</p>
 			</div>
 		</section>
