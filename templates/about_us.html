@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}About Us | Sequential Circuits{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about_us.css') }}">
+{% endblock %}
+
+{% block hero_section %}
+<section class="hero_section" style="--hero-image: url('{{ url_for('static', filename='images/spinning_circuit.jpeg') }}')">
+	<h1 class="hero_title">About Us</h1>
+	<h2 class="hero_subtitle">Meet the 5-Member Team Behind This Sequential Logic CAI Module</h2>
+</section>
+{% endblock %}
+
+{% block main_content %}
+<div class="content">
+
+	<section class="block about-intro">
+		<h2>Our Project</h2>
+		<p>This Computer-Assisted Instruction (CAI) web application was created to make <i>Sequential Logic Circuits</i>, <i>Asynchronous Counters</i>, and <i>Synchronous Counters</i> clear, interactive, and visual for digital electronics students.</p>
+		<p class="key-idea"><strong>Our goal:</strong> bridge circuit theory, timing waveforms, and hands-on self-assessment in one accessible learning platform.</p>
+	</section>
+
+	<section class="team-section">
+		<div class="team-header">
+			<h2>The Development Team</h2>
+			<p>Five students collaborating across circuit research, visual diagrams, frontend design, and backend development.</p>
+		</div>
+
+		<div class="team-grid">
+			<!-- Member 1 -->
+			<article class="member-card">
+				<div class="member-avatar">
+					<img src="{{ url_for('static', filename='images/member-placeholder.png') }}" alt="Member 1 Placeholder Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+					<span class="avatar-initials alfonso" style="display: none;"></span>
+				</div>
+				<!-- <span class="member-role">Member 01 · Role Placeholder</span> -->
+				<h3 class="member-name">Alfonso, Yazzer Carl</h3>
+			</article>
+
+			<!-- Member 2 -->
+			<article class="member-card">
+				<div class="member-avatar">
+					<img src="{{ url_for('static', filename='images/member-placeholder.png') }}" alt="Member 2 Placeholder Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+					<span class="avatar-initials ceriola" style="display: none;"></span>
+				</div>
+				<!-- <span class="member-role">Member 02 · Role Placeholder</span> -->
+				<h3 class="member-name">Ceriola, Vincent Gil</h3>
+			</article>
+
+			<!-- Member 3 -->
+			<article class="member-card">
+				<div class="member-avatar">
+					<img src="{{ url_for('static', filename='images/member-placeholder.png') }}" alt="Member 3 Placeholder Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+					<span class="avatar-initials magbanua" style="display: none;"></span>
+				</div>
+				<!-- <span class="member-role">Member 03 · Role Placeholder</span> -->
+				<h3 class="member-name">Magbanua, Miguel</h3>
+			</article>
+
+			<!-- Member 4 -->
+			<article class="member-card">
+				<div class="member-avatar">
+					<img src="{{ url_for('static', filename='images/member-placeholder.png') }}" alt="Member 4 Placeholder Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+					<span class="avatar-initials moya" style="display: none;"></span>
+				</div>
+				<!-- <span class="member-role">Member 04 · Role Placeholder</span> -->
+				<h3 class="member-name">Moya, Paul Manuel</h3>
+			</article>
+
+			<!-- Member 5
+			<article class="member-card">
+				<div class="member-avatar">
+					<img src="{{ url_for('static', filename='images/member-placeholder.png') }}" alt="Member 5 Placeholder Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+					<span class="avatar-initials" style="display: none;">M5</span>
+				</div>
+				<span class="member-role">Member 05 · Role Placeholder</span>
+				<h3 class="member-name">Member 5 Full Name</h3>
+				<p class="member-id">TUPC-XX-XXXX</p>
+				<p class="member-bio">Short placeholder bio describing this member's contributions to the sequential circuits module, content research, or development.</p>
+			</article> -->
+		</div>
+	</section>
+
+	<section class="block takeaways">
+		<h2>Course &amp; Institution</h2>
+		<ul>
+			<li><strong>Subject:</strong> Fundamentals of Digital Electronics / Digital Circuit and Logic Design</li>
+			<li><strong>Topic Focus:</strong> Sequential Logic Circuits — Asynchronous &amp; Synchronous Counters</li>
+			<li><strong>Institution:</strong> Technological University of the Philippines – Cavite</li>
+		</ul>
+	</section>
+
+</div>
+{% endblock %}

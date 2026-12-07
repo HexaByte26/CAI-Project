@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="100%" height="auto" role="img" aria-labelledby="seq-memory-title seq-memory-desc">
+  <title id="seq-memory-title">Sequential Circuit — Memory (Flip-Flops)</title>
+  <desc id="seq-memory-desc">Flip-flop memory elements storing the present state Q(t) and feeding the stored state back into the sequential loop.</desc>
+
+  <style>
+    .bg { fill: #f1f4f2; }
+    .ff-box { fill: #ffffff; stroke: #0f172a; stroke-width: 2.3; rx: 8; }
+    .state-badge { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.8; rx: 6; }
+    .wire { fill: none; stroke: #1e293b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .fb-wire { fill: none; stroke: #0f766e; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .arrow { fill: #0f766e; }
+    .junction { fill: #0f766e; }
+    .label-main { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .label-pin { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .label-state { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #15803d; text-anchor: middle; }
+    .label-fb { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #0f766e; text-anchor: middle; }
+    .label-sub { font-family: 'Montserrat', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #475569; text-anchor: middle; }
+  </style>
+
+  <rect class="bg" width="360" height="260" rx="10" />
+
+  
+  <rect x="112" y="34" width="136" height="114" class="ff-box" />
+  <text x="180" y="60" class="label-main">Flip-Flops</text>
+  <text x="180" y="77" class="label-sub">(Memory Bank)</text>
+
+  
+  <text x="122" y="102" class="label-pin">D</text>
+  <polyline points="112,120 123,127 112,134" class="wire" />
+  <text x="128" y="132" class="label-pin">CLK</text>
+  <text x="218" y="102" class="label-pin">Q(t)</text>
+
+  
+  <line x1="68" y1="97" x2="112" y2="97" class="wire" />
+
+  
+  <line x1="248" y1="97" x2="294" y2="97" class="fb-wire" />
+  <circle cx="294" cy="97" r="4" class="junction" />
+  <polyline points="294,97 294,186 68,186 68,158" class="fb-wire" />
+  <polygon points="68,150 63,160 73,160" class="arrow" />
+
+  
+  <rect x="114" y="168" width="132" height="34" class="state-badge" />
+  <text x="180" y="190" class="label-state">State Q(t) = 0101</text>
+
+  
+  <text x="180" y="238" class="label-sub">Flip-flops retain past state Q(t) via feedback</text>
+</svg>

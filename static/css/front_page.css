@@ -143,10 +143,14 @@ main { padding-bottom: 96px; }
 }
 
 .card img {
-    width: 100px;
-    height: 100px;
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 360 / 260;
+    margin: 0 auto 20px;
+    border-radius: 10px;
     object-fit: contain;
-    margin-bottom: 20px;
 }
 
 .card h3 {

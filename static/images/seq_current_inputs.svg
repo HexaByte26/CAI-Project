@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="100%" height="auto" role="img" aria-labelledby="seq-inputs-title seq-inputs-desc">
+  <title id="seq-inputs-title">Sequential Circuit — Current Inputs</title>
+  <desc id="seq-inputs-desc">External input signals X0 and X1 alongside a synchronizing clock pulse entering the combinational logic stage of a sequential circuit.</desc>
+
+  <style>
+    .bg { fill: #f1f4f2; }
+    .panel { fill: #ffffff; stroke: #0f172a; stroke-width: 2.2; rx: 10; }
+    .wire { fill: none; stroke: #1e293b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .active-wire { fill: none; stroke: #15803d; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .pulse-box { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.8; rx: 6; }
+    .dot { fill: #15803d; }
+    .arrow { fill: #15803d; }
+    .label-main { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .label-sig { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #15803d; }
+    .label-sub { font-family: 'Montserrat', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #475569; text-anchor: middle; }
+  </style>
+
+  <rect class="bg" width="360" height="260" rx="10" />
+
+  
+  <circle cx="44" cy="74" r="4.5" class="dot" />
+  <text x="44" y="58" class="label-sig" text-anchor="middle">X<tspan dy="3" font-size="10">0</tspan></text>
+  <line x1="48" y1="74" x2="176" y2="74" class="active-wire" />
+  <polygon points="184,74 174,69 174,79" class="arrow" />
+
+  <circle cx="44" cy="122" r="4.5" class="dot" />
+  <text x="44" y="106" class="label-sig" text-anchor="middle">X<tspan dy="3" font-size="10">1</tspan></text>
+  <line x1="48" y1="122" x2="176" y2="122" class="active-wire" />
+  <polygon points="184,122 174,117 174,127" class="arrow" />
+
+  
+  <rect x="26" y="152" width="96" height="44" class="pulse-box" />
+  <polyline points="36,184 48,184 48,164 64,164 64,184 80,184 80,164 96,164 96,184 112,184" class="active-wire" />
+  <text x="74" y="212" class="label-sig" text-anchor="middle">CLK</text>
+  <line x1="122" y1="174" x2="176" y2="174" class="active-wire" />
+  <polygon points="184,174 174,169 174,179" class="arrow" />
+
+  
+  <rect x="186" y="50" width="144" height="146" class="panel" />
+  <text x="258" y="114" class="label-main">Combinational</text>
+  <text x="258" y="132" class="label-main">Logic</text>
+  <text x="258" y="154" class="label-sub">Reads live X + CLK</text>
+
+  
+  <text x="180" y="238" class="label-sub">External inputs (X) and clock events entering the circuit</text>
+</svg>

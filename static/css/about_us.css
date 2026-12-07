@@ -1,0 +1,126 @@
+/* About Us page styles matching Main.css and base.css */
+
+.team-section {
+	display: grid;
+	gap: 28px;
+}
+
+.team-header {
+	display: grid;
+	gap: 10px;
+}
+
+/* Responsive grid that centers the 5 cards cleanly (3 on top, 2 centered below on desktop) */
+.team-grid {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 28px;
+}
+
+.member-card {
+	flex: 1 1 290px;
+	max-width: 360px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 32px 24px;
+	border: 1px solid var(--line);
+	border-radius: 22px;
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 24px 50px -20px #000;
+	transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.member-card:hover {
+	transform: translateY(-4px);
+	border-color: rgba(121, 224, 96, 0.45);
+}
+
+.member-avatar {
+	width: 104px;
+	height: 104px;
+	margin-bottom: 18px;
+	border-radius: 50%;
+	padding: 3px;
+	background: linear-gradient(135deg, var(--green), rgba(255, 255, 255, 0.15));
+	box-shadow: 0 0 20px -4px rgba(121, 224, 96, 0.4);
+	overflow: hidden;
+}
+
+.member-avatar img,
+.avatar-initials {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+	background: #141816;
+}
+
+.avatar-initials {
+	place-items: center;
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 1.5rem;
+	font-weight: 700;
+	background-size: cover;
+	color: var(--green);
+}
+
+.member-role {
+	display: inline-block;
+	padding: 4px 12px;
+	margin-bottom: 12px;
+	border-radius: 999px;
+	border: 1px solid rgba(121, 224, 96, 0.35);
+	background: rgba(121, 224, 96, 0.1);
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--green);
+}
+
+.member-card .member-name {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #eef2ef;
+	margin-bottom: 4px;
+}
+
+.member-card .member-id {
+	font-family: 'JetBrains Mono', monospace;
+	font-size: 0.85rem;
+	color: #8f9a93;
+	margin-bottom: 14px;
+}
+
+.member-card .member-bio {
+	font-size: 0.95rem;
+	line-height: 1.65;
+	color: #bcc5bf;
+}
+
+.alfonso {
+	background-image: url(../images/alfonso.png);
+}
+
+.ceriola {
+	background-image: url(../images/ceriola.png);
+}
+
+.magbanua {
+	background-image: url(../images/magbanua.png);
+}
+
+.moya {
+	background-image: url(../images/moya.png);
+}
+
+@media (max-width: 640px) {
+	.member-card {
+		max-width: 100%;
+		padding: 26px 20px;
+	}
+}

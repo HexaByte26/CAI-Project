@@ -79,8 +79,8 @@
 			</div>
 			<figure class="diagram">
 				<div class="diagram-card">
-					<img src="{{ url_for('static', filename='images/sync_counter_3bit.png') }}"
-						 alt="3-bit synchronous up counter: three T flip-flops sharing one clock, with an AND gate feeding the third">
+					<img src="{{ url_for('static', filename='images/sync_counter_3bit.svg') }}"
+						alt="3-bit synchronous up counter: three T flip-flops sharing one clock, with an AND gate feeding the third">
 				</div>
 				<figcaption>A 3-bit up synchronous counter. All flip-flops share the same clock.</figcaption>
 			</figure>
@@ -130,7 +130,7 @@
 		<p>With JK flip-flops, "ready to toggle" means <code>J = K = 1</code>. The first (least significant) flip-flop has <code>J = K = 1</code> all the time. Each higher flip-flop gets its J and K inputs from an AND gate that checks the lower bits. When the gate output is 0, the flip-flop is in hold mode and keeps its state.</p>
 	</section>
 
-	<section class="block" id="down-counter">
+	<!-- <section class="block" id="down-counter">
 		<h2>Synchronous Down Counter</h2>
 		<div class="split diagram-wide">
 			<p>To count down, use the Q' outputs (which are 1 whenever Q is 0) to feed the AND gates.</p>
@@ -142,12 +142,7 @@
 				<figcaption>A 3-bit down synchronous counter.</figcaption>
 			</figure>
 		</div>
-	</section>
-
-	<section class="block" id="up-down-counter">
-		<h2>Up/Down Counter</h2>
-		<p>A counter can have an up/down control input. Two sets of AND gates detect the "up" and "down" patterns, and OR gates combine them into the J and K inputs. The control line enables only one of the two sets at a time.</p>
-	</section>
+	</section> -->
 
 	<!-- Teammate's trade-offs -->
 	<section class="classifications-wrapper">

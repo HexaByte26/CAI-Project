@@ -41,36 +41,38 @@
     padding-top: 1.15rem;
 }
 
-.difficulty-tabs {
+.current-difficulty-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.75rem;
 }
 
-.tab-btn {
-    padding: 0.5rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.04);
+.current-difficulty-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
     color: #cbd5e1;
+}
+
+.btn-change-difficulty {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f1f5f9;
     border-radius: 8px;
     cursor: pointer;
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 600;
     transition: all 0.2s ease;
 }
 
-.tab-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.3);
-    color: #ffffff;
-}
-
-.tab-btn.active {
-    background: rgba(74, 222, 128, 0.16);
-    color: #4ade80;
+.btn-change-difficulty:hover {
+    background: rgba(74, 222, 128, 0.15);
     border-color: #4ade80;
-    box-shadow: 0 0 12px rgba(74, 222, 128, 0.2);
+    color: #4ade80;
 }
 
 .score-badge {
@@ -118,6 +120,12 @@
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+}
+
+.badge.all {
+    background: rgba(148, 163, 184, 0.16);
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.35);
 }
 
 .badge.easy {
@@ -235,13 +243,221 @@
     color: #4ade80;
 }
 
+.btn-danger {
+    padding: 0.75rem 1.5rem;
+    background: rgba(239, 68, 68, 0.2);
+    color: #fecaca;
+    border: 1px solid #ef4444;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background: rgba(239, 68, 68, 0.35);
+    color: #ffffff;
+}
+
+/* Modal Dialogs */
+.quiz-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.quiz-modal-backdrop.hidden {
+    display: none;
+}
+
+.quiz-modal {
+    width: 100%;
+    max-width: 500px;
+    background: #141816;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 1.75rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    color: #f1f5f9;
+}
+
+.quiz-modal h2 {
+    margin: 0 0 0.45rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.modal-subtitle {
+    margin: 0 0 1.25rem;
+    color: #94a3b8;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.difficulty-choices {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.difficulty-choice-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f8fafc;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.difficulty-choice-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #4ade80;
+    transform: translateY(-1px);
+}
+
+.difficulty-choice-btn.easy:hover { border-color: #4ade80; }
+.difficulty-choice-btn.medium:hover { border-color: #fbbf24; }
+.difficulty-choice-btn.hard:hover { border-color: #f87171; }
+
+.choice-title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.choice-meta {
+    font-size: 0.82rem;
+    color: #94a3b8;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
 @media (max-width: 640px) {
     .quiz-container {
         padding: 5.5rem 1rem 3rem;
     }
 
     .quiz-header,
-    .question-card {
+    .question-card,
+    .quiz-modal {
         padding: 1.25rem;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+}
+
+/* Completion Toast Notification */
+.quiz-toast {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 2100;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    max-width: 400px;
+    padding: 0.95rem 1.1rem;
+    background: rgba(20, 24, 22, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    border-left: 4px solid #4ade80;
+    border-radius: 12px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    color: #f1f5f9;
+    transform: translateY(0);
+    opacity: 1;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.quiz-toast.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.quiz-toast-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: rgba(74, 222, 128, 0.16);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    color: #4ade80;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.quiz-toast-body {
+    flex: 1;
+}
+
+.quiz-toast-title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #4ade80;
+    margin-bottom: 0.15rem;
+}
+
+.quiz-toast-message {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    line-height: 1.4;
+}
+
+.quiz-toast-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+    border-radius: 6px;
+    transition: color 0.18s ease, background 0.18s ease;
+}
+
+.quiz-toast-close:hover {
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 640px) {
+    .quiz-toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        max-width: none;
     }
 }

@@ -45,8 +45,8 @@
 			<p>Start with four JK flip-flops, all set to toggle mode (<code>J = K = 1</code>). Their Q outputs are the four bits of the count.</p>
 			<figure class="diagram">
 				<div class="diagram-card">
-					<img src="{{ url_for('static', filename='images/async_jk_toggle.png') }}"
-						 alt="Four JK flip-flops in toggle mode with J and K tied to Vdd; the clock connections between stages are not yet connected">
+					<img src="{{ url_for('static', filename='images/async_jk_toggle.svg') }}"
+						alt="Four JK flip-flops in toggle mode with J and K tied to Vdd; the clock connections between stages are not yet connected">
 				</div>
 				<figcaption>Four JK flip-flops in toggle mode.</figcaption>
 			</figure>
@@ -56,8 +56,8 @@
 			<p>Now connect the clocks. Only the first flip-flop gets the external clock. Each next flip-flop is clocked by the output of the previous one. With negative-edge triggered flip-flops (the small bubble on the clock input), connect each clock input to the Q output of the flip-flop before it. When that bit falls from 1 to 0, the falling edge toggles the next bit.</p>
 			<figure class="diagram">
 				<div class="diagram-card">
-					<img src="{{ url_for('static', filename='images/async_up_counter_4bit.png') }}"
-						 alt="Four-bit asynchronous up counter: the external clock drives the first flip-flop and each Q output drives the clock input of the next">
+					<img src="{{ url_for('static', filename='images/async_up_counter_4bit.svg') }}"
+						alt="Four-bit asynchronous up counter: the external clock drives the first flip-flop and each Q output drives the clock input of the next">
 				</div>
 				<figcaption>A four-bit "up" counter.</figcaption>
 			</figure>
@@ -66,8 +66,8 @@
 		<p>When this circuit is clocked by a repeating pulse source, it produces these output waveforms. Notice that the clock does not need a 50% duty cycle, because every output bit comes from its own flip-flop.</p>
 		<figure class="diagram full">
 			<div class="diagram-card">
-				<img src="{{ url_for('static', filename='images/async_waveforms_4bit.png') }}"
-					 alt="Output waveforms of the four-bit up counter: each higher bit toggles at half the rate of the bit before it">
+				<img src="{{ url_for('static', filename='images/async_waveforms_4bit.svg') }}"
+					alt="Output waveforms of the four-bit up counter: each higher bit toggles at half the rate of the bit before it">
 			</div>
 			<figcaption>Output waveforms of the four-bit up counter.</figcaption>
 		</figure>
@@ -86,8 +86,8 @@
 			</div>
 			<figure class="diagram">
 				<div class="diagram-card">
-					<img src="{{ url_for('static', filename='images/async_ripple_3bit.png') }}"
-						 alt="3-bit asynchronous ripple counter built from three T flip-flops, each clocked by the output of the one before it">
+					<img src="{{ url_for('static', filename='images/async_ripple_3bit.svg') }}"
+						alt="3-bit asynchronous ripple counter built from three T flip-flops, each clocked by the output of the one before it">
 				</div>
 				<figcaption>A 3-bit asynchronous (ripple) counter. Each stage is clocked by the stage before it.</figcaption>
 			</figure>
@@ -123,7 +123,6 @@
 
 	<section class="block" id="async-problems">
 		<h2>Operating Modes and Common Problems</h2>
-		<p>A counter can have an up/down control input. Two sets of AND gates detect the "up" and "down" patterns, and OR gates combine them into the J and K inputs. The control line enables only one of the two sets at a time.</p>
 
 		<div class="split">
 			<div class="block">

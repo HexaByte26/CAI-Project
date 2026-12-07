@@ -1,11 +1,5 @@
 /* Independent Stylesheet for Log In Page (login.html)
-   Pairs with signup.css and uses the shared green palette tokens:
-   --lighter-green: #f1faee;
-   --light-green:   #a5dd96;
-   --green:         #79e060;
-   --green-deep:    #3fae35;
-   --on-green:      #07130a;
-*/
+   Pairs with Main.css and sign-up.css */
 
 .login-form {
 	gap: 1.25rem;
@@ -19,9 +13,10 @@
 }
 
 .forgot-link {
+	font-family: 'Montserrat', sans-serif;
 	font-size: 0.78rem;
-	font-weight: 500;
-	color: var(--green-deep);
+	font-weight: 600;
+	color: var(--green);
 	text-decoration: none;
 }
 

@@ -11,16 +11,19 @@
     <header class="quiz-header">
         <h1>Digital Counters Assessment</h1>
         <p>Test your knowledge of synchronous, asynchronous, and decade counters.</p>
-        
+
         <div class="quiz-controls">
-            <div class="difficulty-tabs" role="tablist">
-                <button class="tab-btn active" data-difficulty="all">All (40)</button>
-                <button class="tab-btn" data-difficulty="easy">Easy (20)</button>
-                <button class="tab-btn" data-difficulty="medium">Medium (10)</button>
-                <button class="tab-btn" data-difficulty="hard">Hard (10)</button>
+            <div class="current-difficulty-bar">
+                <span class="current-difficulty-label">
+                    Current Difficulty:
+                    <strong id="current-difficulty-badge" class="badge all">All (30)</strong>
+                </span>
+                <button type="button" id="open-difficulty-btn" class="btn-change-difficulty">
+                    Change Difficulty
+                </button>
             </div>
             <div class="score-badge">
-                Score: <span id="score-value">0</span> / <span id="total-value">40</span>
+                Score: <span id="score-value">0</span> / <span id="total-value">30</span>
             </div>
         </div>
     </header>
@@ -28,8 +31,64 @@
     <div id="quiz-questions" class="questions-list"></div>
 
     <div class="quiz-footer">
-        <button id="reset-quiz-btn" class="btn-secondary">Reset Quiz</button>
+        <button type="button" id="reset-quiz-btn" class="btn-secondary">Reset &amp; Reshuffle</button>
     </div>
+</div>
+
+<!-- Difficulty Selection Dialog -->
+<div id="difficulty-modal" class="quiz-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="difficulty-modal-title">
+    <div class="quiz-modal">
+        <h2 id="difficulty-modal-title">Select Quiz Difficulty</h2>
+        <p class="modal-subtitle">
+            Questions and answer choices are shuffled every time you start a quiz session.
+        </p>
+
+        <div class="difficulty-choices">
+            <button type="button" class="difficulty-choice-btn" data-difficulty="all">
+                <span class="choice-title">All Questions</span>
+                <span class="choice-meta">30 questions · Mixed difficulty</span>
+            </button>
+            <button type="button" class="difficulty-choice-btn easy" data-difficulty="easy">
+                <span class="choice-title">Easy</span>
+                <span class="choice-meta">10 questions · Core concepts &amp; definitions</span>
+            </button>
+            <button type="button" class="difficulty-choice-btn medium" data-difficulty="medium">
+                <span class="choice-title">Medium</span>
+                <span class="choice-meta">10 questions · Timing, ripple &amp; logic behavior</span>
+            </button>
+            <button type="button" class="difficulty-choice-btn hard" data-difficulty="hard">
+                <span class="choice-title">Hard</span>
+                <span class="choice-meta">10 questions · Propagation delay, trade-offs &amp; edge cases</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Leave Page Warning Dialog -->
+<div id="leave-warning-modal" class="quiz-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="leave-warning-title">
+    <div class="quiz-modal">
+        <h2 id="leave-warning-title">Leave Quiz?</h2>
+        <p class="modal-subtitle">
+            Your current quiz progress and score will be reset if you leave this page now.
+        </p>
+        <div class="modal-actions">
+            <button type="button" id="stay-on-quiz-btn" class="btn-secondary">Stay on Quiz</button>
+            <button type="button" id="confirm-leave-btn" class="btn-danger">Leave &amp; Reset Quiz</button>
+        </div>
+    </div>
+</div>
+
+<div id="quiz-toast" class="quiz-toast hidden" role="status" aria-live="polite">
+    <span class="quiz-toast-icon" aria-hidden="true">✓</span>
+    <div class="quiz-toast-body">
+        <strong class="quiz-toast-title">Quiz Complete!</strong>
+        <p id="quiz-toast-message" class="quiz-toast-message">
+            You answered all questions in this session.
+        </p>
+    </div>
+    <button type="button" id="close-quiz-toast-btn" class="quiz-toast-close" aria-label="Dismiss notification">
+        &times;
+    </button>
 </div>
 
 <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
