@@ -1,12 +1,14 @@
-from flask import Blueprint, render_template, abort, redirect, url_for, session
+from flask import Blueprint, render_template, abort, redirect, url_for, session, request, jsonify
+from db import DBMS
 
+dbms = DBMS()
 views = Blueprint('views', __name__)
 
-@views.route('/')
+@views.route('/home')
 def index():
 	return render_template('front_page.html')
 
-@views.route('/landing-page')
+@views.route('/')
 def front_page():
 	return render_template('landing_page.html')
 
@@ -37,50 +39,26 @@ def user(tup_id):
 
 @views.route('/quiz')
 def quiz():
-	# easy_difficulty = {
-	# 	[{
-	# 		"question": "What is a primary function of a digital counter in addition to counting event occurrences via clock pulses?",
-	# 		"choices": [
-	# 			"Storing permanent non-volatile code.",
-	# 			"Acting as a frequency divider.",
-	# 			"Converting analog signals to digital.",
-	# 			"Amplifying weak sensor voltages."
-    #     	],
-    #         "answer": 1	
-	# 	},
-
-	# 	{
-	# 		"question": "How are flip-flops clocked in a synchronous counter compared to an asynchronous counter?",
-	# 		"options": [
-	# 			"Triggered only when an external reset goes low.",
-	# 			"Driven by the previous flip-flop's output.",
-	# 			"Driven by a common clock simultaneously.",
-	# 			"Clocked by alternating opposite clock edges."
-    #     	],
-	# 		"answer": 2
-	# 	},
-
-	# 	{
-	# 		"question": "Why does an asynchronous counter suffer from cumulative propagation delay as more flip-flops are added",
-	# 		"options": [
-	# 			"All flip-flops share a heavy resistive load.",
-	# 			"Logic gates invert the clock twice per cycle.",
-	# 			"Each state clocks the next in series.",
-	# 			"Clock pulses skip every second rising edge."
-	# 		],
-	# 		"answer": 2,
-	# 	},
-
-	# 	{
-	# 		"question": "Which characteristic applies to an asynchronous counter rather than a synchronous counter?",
-	# 		"options": [
-	# 			"Higher maximum operating frequency.",
-	# 			"Absence of decoding errors.",
-	# 			"Simpler design and implementation.",
-	# 			"Arbitrary custom count sequences."
-	# 		],
-	# 		"answer": 2,
-	# 	}
-	# 	]
-	# }
 	return render_template('quiz.html')
+
+@views.route('/quiz/complete', methods=['POST'])
+def complete_quiz():
+    data = request.get_json(silent=True) or {}
+    difficulty = str(data.get('difficulty', 'all')).lower()
+    if difficulty not in ('all', 'easy', 'medium', 'hard'):
+        return jsonify({'status': 'error', 'message': 'Invalid difficulty'}), 400
+
+    try:
+        score = int(data.get('score', 0))
+        total = int(data.get('total', 0))
+    except (TypeError, ValueError):
+        return jsonify({'status': 'error', 'message': 'Invalid score or total'}), 400
+
+    if total <= 0 or score < 0 or score > total:
+        return jsonify({'status': 'error', 'message': 'Score out of range'}), 400
+
+    user = session.get('user') or {}
+    tupc_id = user.get('tupc_id') or 'GUEST'
+
+    dbms.save_quiz_result(tupc_id, difficulty, score, total)
+    return jsonify({'status': 'saved', 'tupc_id': tupc_id, 'difficulty': difficulty, 'score': score, 'total': total})

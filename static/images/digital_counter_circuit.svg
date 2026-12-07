@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="100%" height="auto" role="img" aria-labelledby="digital-counter-title digital-counter-desc">
+  <title id="digital-counter-title">Digital Counter Circuit Block &amp; Stage Diagram</title>
+  <desc id="digital-counter-desc">A 4-bit digital counter circuit driven by an external CLK pulse train and active-low RESET line, containing four cascaded flip-flop stages (FF0 to FF3) that produce binary outputs Q0 (LSB) through Q3 (MSB) and divide the input frequency by 2 at each stage.</desc>
+
+  <style>
+    .bg { fill: #f1f4f2; }
+    .container-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 6 4; rx: 12; }
+    .ff-box { fill: #f8fafc; stroke: #0f172a; stroke-width: 2.3; rx: 8; }
+    .wire { fill: none; stroke: #1e293b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .clk-wire { fill: none; stroke: #15803d; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .rst-wire { fill: none; stroke: #0f766e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .bubble { fill: #ffffff; stroke: #0f172a; stroke-width: 1.9; }
+    .junction { fill: #1e293b; }
+    .rst-junction { fill: #0f766e; }
+    .out-dot { fill: #15803d; stroke: #0f172a; stroke-width: 1.5; }
+    .label-box-title { font-family: 'Montserrat', Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; letter-spacing: 0.04em; text-transform: uppercase; }
+    .label-title { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .label-pin { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .label-out { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #15803d; }
+    .label-freq { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; font-weight: 600; fill: #475569; }
+    .label-clk { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 700; fill: #15803d; }
+    .label-rst { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0f766e; }
+    .label-note { font-family: 'Montserrat', Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #475569; text-anchor: middle; }
+  </style>
+
+  
+  <rect class="bg" width="920" height="370" rx="10" />
+
+  
+  <rect x="145" y="68" width="745" height="242" class="container-box" />
+  <text x="165" y="92" class="label-box-title">4-Bit Digital Counter Module</text>
+
+  
+  <text x="58" y="156" class="label-clk" text-anchor="middle">CLK</text>
+  <polyline points="26,174 38,174 38,164 52,164 52,174 64,174 64,164 78,164 78,174 90,174" class="clk-wire" />
+  <line x1="96" y1="152" x2="180" y2="152" class="clk-wire" />
+
+  
+  <text x="58" y="276" class="label-rst" text-anchor="middle">RESET</text>
+  <line x1="34" y1="262" x2="82" y2="262" class="rst-wire" />
+  <line x1="96" y1="272" x2="775" y2="272" class="rst-wire" />
+
+  
+  <rect x="180" y="114" width="116" height="128" class="ff-box" />
+  <text x="238" y="138" class="label-title">FF0</text>
+  <text x="238" y="230" class="label-note">(LSB · 2<tspan dy="-4" font-size="9">0</tspan><tspan dy="4">)</tspan></text>
+  <polyline points="180,145 192,152 180,159" class="wire" />
+  <text x="197" y="157" class="label-pin">CLK</text>
+  <text x="268" y="157" class="label-pin">Q<tspan dy="3" font-size="10">0</tspan></text>
+  <text x="224" y="205" class="label-pin" font-size="11">CLR</text>
+
+  
+  <circle cx="238" cy="272" r="3.8" class="rst-junction" />
+  <line x1="238" y1="272" x2="238" y2="250" class="rst-wire" />
+  <circle cx="238" cy="246" r="4" class="bubble" />
+
+  
+  <line x1="296" y1="152" x2="365" y2="152" class="wire" />
+  <circle cx="332" cy="152" r="4" class="junction" />
+  <line x1="332" y1="152" x2="332" y2="48" class="wire" />
+  <circle cx="332" cy="48" r="4.5" class="out-dot" />
+  <text x="332" y="34" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">0</tspan></text>
+  <text x="332" y="18" class="label-freq" text-anchor="middle">(CLK/2)</text>
+
+  
+  <rect x="365" y="114" width="116" height="128" class="ff-box" />
+  <text x="423" y="138" class="label-title">FF1</text>
+  <text x="423" y="230" class="label-note">(2<tspan dy="-4" font-size="9">1</tspan><tspan dy="4">)</tspan></text>
+  <polyline points="365,145 377,152 365,159" class="wire" />
+  <text x="382" y="157" class="label-pin">CLK</text>
+  <text x="453" y="157" class="label-pin">Q<tspan dy="3" font-size="10">1</tspan></text>
+  <text x="409" y="205" class="label-pin" font-size="11">CLR</text>
+
+  
+  <circle cx="423" cy="272" r="3.8" class="rst-junction" />
+  <line x1="423" y1="272" x2="423" y2="250" class="rst-wire" />
+  <circle cx="423" cy="246" r="4" class="bubble" />
+
+  
+  <line x1="481" y1="152" x2="550" y2="152" class="wire" />
+  <circle cx="517" cy="152" r="4" class="junction" />
+  <line x1="517" y1="152" x2="517" y2="48" class="wire" />
+  <circle cx="517" cy="48" r="4.5" class="out-dot" />
+  <text x="517" y="34" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">1</tspan></text>
+  <text x="517" y="18" class="label-freq" text-anchor="middle">(CLK/4)</text>
+
+  
+  <rect x="550" y="114" width="116" height="128" class="ff-box" />
+  <text x="608" y="138" class="label-title">FF2</text>
+  <text x="608" y="230" class="label-note">(2<tspan dy="-4" font-size="9">2</tspan><tspan dy="4">)</tspan></text>
+  <polyline points="550,145 562,152 550,159" class="wire" />
+  <text x="567" y="157" class="label-pin">CLK</text>
+  <text x="638" y="157" class="label-pin">Q<tspan dy="3" font-size="10">2</tspan></text>
+  <text x="594" y="205" class="label-pin" font-size="11">CLR</text>
+
+  
+  <circle cx="608" cy="272" r="3.8" class="rst-junction" />
+  <line x1="608" y1="272" x2="608" y2="250" class="rst-wire" />
+  <circle cx="608" cy="246" r="4" class="bubble" />
+
+  
+  <line x1="666" y1="152" x2="735" y2="152" class="wire" />
+  <circle cx="702" cy="152" r="4" class="junction" />
+  <line x1="702" y1="152" x2="702" y2="48" class="wire" />
+  <circle cx="702" cy="48" r="4.5" class="out-dot" />
+  <text x="702" y="34" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">2</tspan></text>
+  <text x="702" y="18" class="label-freq" text-anchor="middle">(CLK/8)</text>
+
+  
+  <rect x="735" y="114" width="116" height="128" class="ff-box" />
+  <text x="793" y="138" class="label-title">FF3</text>
+  <text x="793" y="230" class="label-note">(MSB · 2<tspan dy="-4" font-size="9">3</tspan><tspan dy="4">)</tspan></text>
+  <polyline points="735,145 747,152 735,159" class="wire" />
+  <text x="752" y="157" class="label-pin">CLK</text>
+  <text x="823" y="157" class="label-pin">Q<tspan dy="3" font-size="10">3</tspan></text>
+  <text x="779" y="205" class="label-pin" font-size="11">CLR</text>
+
+  
+  <polyline points="775,272 793,272 793,250" class="rst-wire" />
+  <circle cx="793" cy="246" r="4" class="bubble" />
+
+  
+  <polyline points="851,152 872,152 872,48" class="wire" />
+  <circle cx="872" cy="48" r="4.5" class="out-dot" />
+  <text x="872" y="34" class="label-out" text-anchor="middle">Q<tspan dy="3" font-size="11">3</tspan></text>
+  <text x="872" y="18" class="label-freq" text-anchor="middle">(CLK/16)</text>
+
+  
+  <text x="460" y="344" class="label-note">Counts clock pulses in binary (Q3 Q2 Q1 Q0: 0000 to 1111) while dividing input frequency by 2<tspan dy="-4" font-size="9">n</tspan><tspan dy="4"> per stage</tspan></text>
+</svg>

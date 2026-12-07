@@ -78,5 +78,18 @@
     </div>
 </div>
 
+<div id="quiz-toast" class="quiz-toast hidden" role="status" aria-live="polite">
+    <span class="quiz-toast-icon" aria-hidden="true">✓</span>
+    <div class="quiz-toast-body">
+        <strong class="quiz-toast-title">Quiz Complete!</strong>
+        <p id="quiz-toast-message" class="quiz-toast-message">
+            You answered all questions in this session.
+        </p>
+    </div>
+    <button type="button" id="close-quiz-toast-btn" class="quiz-toast-close" aria-label="Dismiss notification">
+        &times;
+    </button>
+</div>
+
 <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
 {% endblock %}

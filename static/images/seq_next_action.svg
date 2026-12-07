@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="100%" height="auto" role="img" aria-labelledby="seq-next-title seq-next-desc">
+  <title id="seq-next-title">Sequential Circuit — Next Action</title>
+  <desc id="seq-next-desc">Combinational logic computing the next state Q(t+1) and output Z from current inputs X and present state Q(t).</desc>
+
+  <style>
+    .bg { fill: #f1f4f2; }
+    .logic-box { fill: #ffffff; stroke: #0f172a; stroke-width: 2.3; rx: 10; }
+    .out-pill { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.9; rx: 7; }
+    .in-wire { fill: none; stroke: #475569; stroke-width: 2.1; stroke-linecap: round; }
+    .out-wire { fill: none; stroke: #15803d; stroke-width: 2.6; stroke-linecap: round; }
+    .arrow-in { fill: #475569; }
+    .arrow-out { fill: #15803d; }
+    .label-main { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .label-eq { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 11px; font-weight: 700; fill: #0f766e; text-anchor: middle; }
+    .label-in { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #334155; }
+    .label-out { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 12px; font-weight: 700; fill: #15803d; text-anchor: middle; }
+    .label-sub { font-family: 'Montserrat', Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #475569; text-anchor: middle; }
+  </style>
+
+  <rect class="bg" width="360" height="260" rx="10" />
+
+  
+  <text x="18" y="78" class="label-in">Inputs X</text>
+  <line x1="20" y1="86" x2="86" y2="86" class="in-wire" />
+  <polygon points="94,86 84,81 84,91" class="arrow-in" />
+
+  <text x="18" y="146" class="label-in">State Q(t)</text>
+  <line x1="20" y1="154" x2="86" y2="154" class="in-wire" />
+  <polygon points="94,154 84,149 84,159" class="arrow-in" />
+
+  
+  <rect x="96" y="48" width="132" height="144" class="logic-box" />
+  <text x="162" y="102" class="label-main">Next-State</text>
+  <text x="162" y="120" class="label-main">&amp; Output</text>
+  <text x="162" y="148" class="label-eq">f(X, Q(t))</text>
+
+  
+  <line x1="228" y1="86" x2="254" y2="86" class="out-wire" />
+  <polygon points="262,86 252,81 252,91" class="arrow-out" />
+  <rect x="264" y="64" width="80" height="44" class="out-pill" />
+  <text x="304" y="84" class="label-out">Next State</text>
+  <text x="304" y="100" class="label-out">Q(t + 1)</text>
+
+  <line x1="228" y1="154" x2="254" y2="154" class="out-wire" />
+  <polygon points="262,154 252,149 252,159" class="arrow-out" />
+  <rect x="264" y="132" width="80" height="44" class="out-pill" />
+  <text x="304" y="152" class="label-out">Output</text>
+  <text x="304" y="168" class="label-out">Z</text>
+
+  
+  <text x="180" y="238" class="label-sub">Determines next state Q(t+1) &amp; output Z on clock edge</text>
+</svg>

@@ -407,14 +407,89 @@ document.addEventListener("DOMContentLoaded", () => {
     const stayOnQuizBtn = document.getElementById("stay-on-quiz-btn");
     const confirmLeaveBtn = document.getElementById("confirm-leave-btn");
 
+    const quizToast = document.getElementById("quiz-toast");
+    const quizToastMessage = document.getElementById("quiz-toast-message");
+    const closeQuizToastBtn = document.getElementById("close-quiz-toast-btn");
+
     let currentDifficulty = "all";
     let activeQuestions = [];
     let userAnswers = {};
+    let hasSubmittedCompletion = false;
+    let hasShownCompletionToast = false;
+    let toastTimeoutId = null;
     let pendingNavigationUrl = null;
     let bypassLeaveWarning = false;
 
+    function isAllAnswered() {
+        return (
+            activeQuestions.length > 0 &&
+            Object.keys(userAnswers).length === activeQuestions.length
+        );
+    }
+
     function hasProgress() {
-        return Object.keys(userAnswers).length > 0;
+        return Object.keys(userAnswers).length > 0 && !isAllAnswered();
+    }
+
+    function hideCompletionToast() {
+        if (toastTimeoutId) {
+            clearTimeout(toastTimeoutId);
+            toastTimeoutId = null;
+        }
+        quizToast.classList.add("hidden");
+    }
+
+    function showCompletionToast(correctCount) {
+        if (hasShownCompletionToast) return;
+        hasShownCompletionToast = true;
+
+        quizToastMessage.textContent = `You answered all ${activeQuestions.length} questions (Score: ${correctCount}/${activeQuestions.length}).`;
+        quizToast.classList.remove("hidden");
+
+        if (toastTimeoutId) {
+            clearTimeout(toastTimeoutId);
+        }
+        toastTimeoutId = setTimeout(() => {
+            quizToast.classList.add("hidden");
+            toastTimeoutId = null;
+        }, 4500);
+    }
+
+    closeQuizToastBtn.addEventListener("click", hideCompletionToast);
+
+    async function saveCompletedQuiz(correctCount) {
+        if (hasSubmittedCompletion) return;
+        hasSubmittedCompletion = true;
+
+        try {
+            const response = await fetch("/quiz/complete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    difficulty: currentDifficulty,
+                    score: correctCount,
+                    total: activeQuestions.length
+                })
+            });
+
+            if (!response.ok) {
+                hasSubmittedCompletion = false;
+                console.error("Failed to save quiz result:", response.status);
+            }
+        } catch (err) {
+            hasSubmittedCompletion = false;
+            console.error("Error saving quiz result:", err);
+        }
+    }
+
+    function startNewSession(difficulty) {
+        currentDifficulty = difficulty;
+        userAnswers = {};
+        hasSubmittedCompletion = false;
+        hasShownCompletionToast = false;
+        hideCompletionToast();
+        activeQuestions = buildShuffledInstance(difficulty);
+        renderQuiz();
     }
 
     function buildShuffledInstance(difficulty) {
@@ -444,13 +519,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 explanation: item.explanation
             };
         });
-    }
-
-    function startNewSession(difficulty) {
-        currentDifficulty = difficulty;
-        userAnswers = {};
-        activeQuestions = buildShuffledInstance(difficulty);
-        renderQuiz();
     }
 
     function openDifficultyModal() {
@@ -532,6 +600,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const correctCount = updateScore();
         localStorage.setItem("cai_latest_quiz_score", correctCount);
         localStorage.setItem("cai_latest_quiz_total", activeQuestions.length);
+
+        if (isAllAnswered()) {
+            showCompletionToast(correctCount);
+            if (typeof saveCompletedQuiz === "function") {
+                saveCompletedQuiz(correctCount);
+            }
+        }
     }
 
     // Answer selection

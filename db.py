@@ -33,12 +33,6 @@ class DBMS:
 		self.connection.commit()
 		self.close()
 
-	def create_leaderboard_table(self):
-		self.connect()
-		self.cursor.execute("create table if not exists leaderboard (record_id integer primary key, tup_id text, score integer, date date, seconds_elapsed integer);")
-		self.connection.commit()
-		self.close()
-
 	def save_profile(self, details):
 		self.create_profile_table()
 
@@ -70,4 +64,29 @@ class DBMS:
 			return fetched
 		
 		print("close", flush=True)
+		self.close()
+
+	def create_quiz_results_table(self):
+		self.cursor.execute("""
+			CREATE TABLE IF NOT EXISTS quiz_results (
+				id INTEGER PRIMARY KEY AUTOINCREMENT,
+				tupc_id TEXT,
+				difficulty TEXT NOT NULL,
+				score INTEGER NOT NULL,
+				total INTEGER NOT NULL,
+				completed_at TIMESTAMP,
+				FOREIGN KEY (tupc_id) REFERENCES profile(tupc_id)
+			);
+		""")
+		self.connection.commit()
+
+	def save_quiz_result(self, tupc_id, difficulty, score, total):
+		from datetime import datetime
+		self.connect()
+		self.create_quiz_results_table()
+		self.cursor.execute("""
+			INSERT INTO quiz_results (tupc_id, difficulty, score, total, completed_at)
+			VALUES (?, ?, ?, ?, ?);
+		""", (tupc_id, difficulty, score, total, datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
+		self.connection.commit()
 		self.close()

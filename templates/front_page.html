@@ -17,7 +17,7 @@
                 <p>Unlike basic logic circuits that only react to what is happening right now</p>
             </div>
             <div class="image-block">
-                <img src="{{ url_for('static', filename='images/elevator_image.jpeg') }}" alt="Elevator Picture">
+                <img src="{{ url_for('static', filename='images/elevator_image.png') }}" alt="Elevator Picture">
             </div>
         </section>
 
@@ -29,19 +29,22 @@
 
             <div class="concept-cards">
                 <div class="card glass">
-                    <img src="{{ url_for('static', filename='images/input-pic.jpg') }}" alt="Current Inputs">
+                    <img src="{{ url_for('static', filename='images/seq_current_inputs.svg') }}"
+                         alt="Current Inputs: external signals X0, X1, and CLK entering combinational logic">
                     <h3>1. Current Inputs</h3>
                     <p>They look at the data coming in right now.</p>
                 </div>
 
                 <div class="card glass">
-                    <img src="{{ url_for('static', filename='images/memory-pic.jpg') }}" alt="Memory">
+                    <img src="{{ url_for('static', filename='images/seq_memory.svg') }}"
+                         alt="Memory: flip-flop storage bank retaining present state Q(t) via feedback">
                     <h3>2. Past States</h3>
                     <p>They remember exactly what happened a moment ago.</p>
                 </div>
 
                 <div class="card glass">
-                    <img src="{{ url_for('static', filename='images/action-pic.jpg') }}" alt="Next Action">
+                    <img src="{{ url_for('static', filename='images/seq_next_action.svg') }}"
+                         alt="Next Action: logic combining inputs and state Q(t) to produce Q(t+1) and output Z">
                     <h3>3. Next Action</h3>
                     <p>They combine both pieces of information to decide what to do next.</p>
                 </div>
@@ -53,9 +56,13 @@
                 <h2 class="chrome-text">Introducing Counters</h2>
                 <p>One of the most important jobs of a sequential circuit is counting. In digital electronics, counters track time or divide frequencies.</p>
             </div>
-            <div class="image-block">
-                <img src="{{ url_for('static', filename='images/digital-counter.jpg') }}" alt="Digital Counter Circuit">
-            </div>
+            <figure class="diagram full">
+                <div class="diagram-card">
+                    <img src="{{ url_for('static', filename='images/digital_counter_circuit.svg') }}"
+                         alt="4-bit digital counter circuit diagram showing clock input, active-low reset, and four flip-flop stages producing Q0 through Q3">
+                </div>
+                <figcaption>Digital Counter Circuit (4-Bit Binary Counter &amp; Frequency Divider)</figcaption>
+            </figure>
         </section>
 
         <section class="compare-section">
