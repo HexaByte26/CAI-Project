@@ -6,6 +6,7 @@
     <title>Landing Page</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/Main.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/landing_page.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
     <script src="{{ url_for('static', filename='js/java.js') }}" defer></script>
 </head>
 <body>
@@ -13,7 +14,7 @@
         <header class="smart-nav">
             <nav>
                 <ul>
-                    <li><a href="#about-us">About us</a></li>
+                    <li><a href="{{ url_for('views.about_us') }}">About us</a></li>
                     <li><a href="mailto:support@acts.edu">Email us</a></li>
                     <li><a href="{{ url_for('auth.login') }}" class="btn-login">Log In</a></li>
                 </ul>

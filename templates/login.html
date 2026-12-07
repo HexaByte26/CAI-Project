@@ -7,6 +7,7 @@
 	<link rel="stylesheet" href="{{ url_for('static', filename='css/Main.css') }}">
 	<link rel="stylesheet" href="{{ url_for('static', filename='css/sign-up.css') }}">
 	<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+	<link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
 </head>
 <body>
 	<main class="auth-layout">
@@ -28,7 +29,7 @@
 				<li>Review ripple vs. parallel counter comparisons</li>
 			</ul>
 
-			<a href="{{ url_for('views.front_page') }}" class="back-home-link">&larr; Back to Landing Page</a>
+			<a href="{{ url_for('views.index') }}" class="back-home-link">&larr; Back to Landing Page</a>
 		</section>
 
 		<!-- Right Login Form Panel -->

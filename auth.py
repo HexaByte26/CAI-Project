@@ -82,6 +82,6 @@ def sign_up():
 		return render_template('sign-up.html')
 
 	dbms.connect()
-	dbms.save_profile((tupc_id, gsfe_email, fname, lname, password))
+	dbms.save_profile((tupc_id.upper(), gsfe_email, fname, lname, password))
 
 	return redirect(url_for('auth.login'))

@@ -6,6 +6,7 @@
 	<title>{% block title %}Sequential Circuits{% endblock %}</title>
 	<link rel="stylesheet" href="{{ url_for('static', filename='css/Main.css') }}">
 	<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+	<link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
 	{% block head_extra %}{% endblock %}
 	<script src="{{ url_for('static', filename='js/java.js') }}" defer></script>
 </head>
@@ -36,6 +37,7 @@
 					</ul>
 				</li>
 				<li><a href="{{ url_for('views.quiz') }}"{% if request.path == url_for('views.quiz') %} aria-current="page"{% endif %}>Quizzes</a></li>
+				<li><a href="{{ url_for('views.about_us') }}"{% if request.path == url_for('views.about_us') %} aria-current="page"{% endif %}>About Us</a></li>
 			</ul>
 
 			<ul class="nav-right">

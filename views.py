@@ -5,11 +5,11 @@ dbms = DBMS()
 views = Blueprint('views', __name__)
 
 @views.route('/home')
-def index():
+def front_page():
 	return render_template('front_page.html')
 
 @views.route('/')
-def front_page():
+def index():
 	return render_template('landing_page.html')
 
 @views.route('/topic')
@@ -62,3 +62,7 @@ def complete_quiz():
 
     dbms.save_quiz_result(tupc_id, difficulty, score, total)
     return jsonify({'status': 'saved', 'tupc_id': tupc_id, 'difficulty': difficulty, 'score': score, 'total': total})
+
+@views.route('/about-us')
+def about_us():
+	return render_template('about_us.html')
